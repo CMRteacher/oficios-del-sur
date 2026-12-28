@@ -1,0 +1,3043 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>OFICIOS DEL SUR: Aventura Retro</title>
+<style>
+  :root {
+    --bg-paper: #F3EDE0;
+    --bg-cream: #E8DFCC;
+    --bg-card: #FAF6EC;
+    --primary: #2E5A3E;
+    --primary-light: #3E7552;
+    --secondary: #B54D32;
+    --secondary-light: #CF6245;
+    --accent: #D49B2A;
+    --accent-light: #E8B647;
+    --ink: #2B2118;
+    --ink-soft: #59483A;
+    --marine: #2C5E7A;
+    --marine-light: #3F7B9C;
+    --shadow: 4px 4px 0 #2B2118;
+    --shadow-sm: 2px 2px 0 #2B2118;
+    --shadow-lg: 6px 6px 0 #2B2118;
+    --radius: 6px;
+    --font-pixel: 'Courier New', 'Lucida Console', Monaco, monospace;
+    --font-body: 'Trebuchet MS', 'Verdana', 'Segoe UI', system-ui, sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background-color: var(--bg-paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.45;
+    overflow-x: hidden;
+  }
+
+  /* Subtle warm paper grain & ceramic tile border texture */
+  body {
+    background-image:
+      radial-gradient(rgba(43, 33, 24, 0.045) 1px, transparent 0),
+      radial-gradient(rgba(181, 77, 50, 0.03) 1px, transparent 0);
+    background-size: 20px 20px;
+    background-position: 0 0, 10px 10px;
+  }
+
+  .azulejo-strip {
+    height: 12px;
+    width: 100%;
+    background-color: var(--bg-cream);
+    background-image: repeating-linear-gradient(
+      90deg,
+      var(--primary) 0px, var(--primary) 16px,
+      var(--bg-paper) 16px, var(--bg-paper) 20px,
+      var(--accent) 20px, var(--accent) 36px,
+      var(--bg-paper) 36px, var(--bg-paper) 40px,
+      var(--secondary) 40px, var(--secondary) 56px,
+      var(--bg-paper) 56px, var(--bg-paper) 60px,
+      var(--marine) 60px, var(--marine) 76px,
+      var(--bg-paper) 76px, var(--bg-paper) 80px
+    );
+    border-bottom: 3px solid var(--ink);
+  }
+
+  /* Top Bar */
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 18px;
+    background: var(--bg-cream);
+    border-bottom: 3px solid var(--ink);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+  }
+
+  .brand-badge {
+    width: 42px;
+    height: 42px;
+    background: var(--accent);
+    border: 3px solid var(--ink);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+
+  .brand-title {
+    font-family: var(--font-pixel);
+    font-weight: 900;
+    font-size: 1.15rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--ink);
+    line-height: 1.1;
+  }
+
+  .brand-sub {
+    font-size: 0.78rem;
+    color: var(--secondary);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  .topbar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Tactile Retro Buttons */
+  .btn {
+    font-family: var(--font-body);
+    font-weight: 800;
+    font-size: 0.95rem;
+    padding: 9px 15px;
+    border: 3px solid var(--ink);
+    border-radius: var(--radius);
+    background: var(--bg-card);
+    color: var(--ink);
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    text-decoration: none;
+    user-select: none;
+  }
+
+  .btn:hover:not(:disabled) {
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+
+  .btn:active:not(:disabled) {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 var(--ink);
+  }
+
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .btn-primary { background: var(--primary); color: var(--bg-paper); }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-light); }
+  .btn-secondary { background: var(--secondary); color: var(--bg-paper); }
+  .btn-secondary:hover:not(:disabled) { background: var(--secondary-light); }
+  .btn-accent { background: var(--accent); color: var(--ink); }
+  .btn-accent:hover:not(:disabled) { background: var(--accent-light); }
+  .btn-marine { background: var(--marine); color: var(--bg-paper); }
+  .btn-marine:hover:not(:disabled) { background: var(--marine-light); }
+  .btn-sm { padding: 6px 11px; font-size: 0.84rem; box-shadow: var(--shadow-sm); }
+  .btn-lg { padding: 13px 22px; font-size: 1.1rem; }
+
+  /* Layout Container */
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 18px 16px 48px;
+  }
+
+  .screen { display: none; }
+  .screen.active { display: block; animation: fadeIn 0.2s ease-out; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Retro Panel / Card */
+  .panel {
+    background: var(--bg-card);
+    border: 3px solid var(--ink);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 18px;
+    margin-bottom: 18px;
+  }
+
+  .panel-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 3px dashed var(--ink-soft);
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+
+  .pixel-title {
+    font-family: var(--font-pixel);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin: 0;
+  }
+
+  /* Hero Banner */
+  .hero-poster {
+    background: var(--bg-cream);
+    border: 4px solid var(--ink);
+    box-shadow: var(--shadow-lg);
+    border-radius: var(--radius);
+    padding: 22px;
+    text-align: center;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-poster::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 2px dashed var(--secondary);
+    pointer-events: none;
+    border-radius: 3px;
+  }
+
+  .hero-kicker {
+    display: inline-block;
+    background: var(--secondary);
+    color: var(--bg-paper);
+    font-family: var(--font-pixel);
+    font-weight: 900;
+    font-size: 0.82rem;
+    padding: 4px 12px;
+    border: 2px solid var(--ink);
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+  }
+
+  .hero-title {
+    font-family: var(--font-pixel);
+    font-size: clamp(1.7rem, 4vw, 2.7rem);
+    font-weight: 900;
+    margin: 4px 0 8px;
+    color: var(--ink);
+    text-shadow: 3px 3px 0 var(--accent);
+    letter-spacing: 1px;
+  }
+
+  .hero-desc {
+    max-width: 720px;
+    margin: 0 auto 14px;
+    color: var(--ink-soft);
+    font-size: 1.02rem;
+    font-weight: 600;
+  }
+
+  /* Grids */
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+
+  /* Age & Mode Selectors */
+  .selector-card {
+    background: var(--bg-card);
+    border: 3px solid var(--ink);
+    border-radius: var(--radius);
+    padding: 14px;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: transform 0.1s, background-color 0.12s;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .selector-card:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+  .selector-card.selected {
+    background: var(--accent-light);
+    border-color: var(--ink);
+    box-shadow: inset 0 0 0 2px var(--ink), var(--shadow);
+  }
+
+  .selector-tag {
+    display: inline-block;
+    font-family: var(--font-pixel);
+    font-size: 0.74rem;
+    font-weight: 900;
+    padding: 2px 7px;
+    border: 2px solid var(--ink);
+    background: var(--bg-paper);
+    align-self: flex-start;
+  }
+
+  /* Student Profile Bar */
+  .profile-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    background: var(--bg-cream);
+    border: 3px solid var(--ink);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    margin-bottom: 18px;
+  }
+
+  .input-retro, select.input-retro, textarea.input-retro {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 700;
+    padding: 8px 11px;
+    border: 3px solid var(--ink);
+    border-radius: 4px;
+    background: var(--bg-card);
+    color: var(--ink);
+    outline: none;
+  }
+
+  .input-retro:focus {
+    background: #FFFDF7;
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+
+  /* World Map Cards */
+  .world-card {
+    background: var(--bg-card);
+    border: 3px solid var(--ink);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
+  }
+
+  .world-card.locked {
+    background: var(--bg-cream);
+    opacity: 0.78;
+  }
+
+  .world-card.marine-theme {
+    border-color: var(--ink);
+    background: linear-gradient(180deg, #E3EDF2 0%, var(--bg-card) 45%);
+  }
+
+  .world-banner {
+    height: 92px;
+    border: 3px solid var(--ink);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--bg-cream);
+  }
+
+  .progress-bar-wrap {
+    height: 16px;
+    background: var(--bg-cream);
+    border: 2px solid var(--ink);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--primary);
+    transition: width 0.3s ease;
+  }
+
+  /* Gameplay Area */
+  .hud-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--bg-cream);
+    border: 3px solid var(--ink);
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    margin-bottom: 16px;
+  }
+
+  .hud-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--bg-card);
+    border: 2px solid var(--ink);
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-weight: 800;
+    font-size: 0.9rem;
+  }
+
+  .question-stage {
+    background: var(--bg-card);
+    border: 3px solid var(--ink);
+    box-shadow: var(--shadow-lg);
+    border-radius: var(--radius);
+    padding: 20px;
+    text-align: center;
+  }
+
+  .visual-cue-box {
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 14px;
+    background: var(--bg-cream);
+    border: 3px solid var(--ink);
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .visual-cue-box.silhouette svg {
+    filter: brightness(0) saturate(100%) invert(12%) sepia(18%) saturate(800%) hue-rotate(345deg) brightness(92%);
+  }
+
+  .question-text {
+    font-size: clamp(1.15rem, 2.5vw, 1.5rem);
+    font-weight: 800;
+    margin: 10px auto 18px;
+    max-width: 780px;
+    color: var(--ink);
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    max-width: 840px;
+    margin: 0 auto;
+  }
+
+  .option-btn {
+    background: var(--bg-paper);
+    border: 3px solid var(--ink);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 14px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--ink);
+    min-height: 92px;
+    transition: transform 0.1s, background-color 0.15s;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    background: var(--bg-cream);
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+
+  .option-btn.correct {
+    background: #C8E3CE !important;
+    border-color: var(--primary) !important;
+  }
+
+  .option-btn.wrong {
+    background: #F1C9BE !important;
+    border-color: var(--secondary) !important;
+  }
+
+  .option-btn.giant-hint {
+    animation: gentlePulse 0.9s infinite alternate;
+    background: var(--accent-light) !important;
+  }
+
+  @keyframes gentlePulse {
+    from { transform: scale(1); box-shadow: 4px 4px 0 var(--ink); }
+    to { transform: scale(1.04); box-shadow: 6px 6px 0 var(--secondary); }
+  }
+
+  .feedback-box {
+    margin-top: 18px;
+    padding: 14px 16px;
+    border: 3px solid var(--ink);
+    border-radius: var(--radius);
+    background: var(--bg-cream);
+    text-align: left;
+    display: none;
+  }
+
+  .feedback-box.show { display: block; animation: fadeIn 0.2s ease; }
+
+  /* Duel Mode Split Screen */
+  .duel-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  @media (max-width: 760px) {
+    .duel-wrap { grid-template-columns: 1fr; }
+  }
+
+  .duel-side {
+    border: 4px solid var(--ink);
+    border-radius: var(--radius);
+    padding: 14px;
+    background: var(--bg-card);
+    box-shadow: var(--shadow);
+  }
+
+  .duel-side.p1 { border-top: 10px solid var(--primary); }
+  .duel-side.p2 { border-top: 10px solid var(--secondary); }
+
+  /* Group Teams Bar */
+  .teams-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  @media (max-width: 640px) {
+    .teams-bar { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .team-pill {
+    border: 3px solid var(--ink);
+    border-radius: var(--radius);
+    padding: 8px 10px;
+    text-align: center;
+    background: var(--bg-card);
+    font-weight: 800;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .team-pill.active-turn {
+    transform: translateY(-3px);
+    box-shadow: 4px 6px 0 var(--ink);
+    outline: 3px solid var(--accent);
+  }
+
+  /* 3D Runner Canvas */
+  .runner-wrap {
+    position: relative;
+    max-width: 820px;
+    margin: 0 auto;
+    border: 4px solid var(--ink);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    background: #E8DFCC;
+  }
+
+  #runnerCanvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    touch-action: none;
+  }
+
+  .runner-controls {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    padding: 12px;
+    background: var(--bg-cream);
+    border-top: 3px solid var(--ink);
+  }
+
+  .runner-controls .btn {
+    min-width: 84px;
+    min-height: 58px;
+    font-size: 1.25rem;
+  }
+
+  /* Backpack / Album Grid */
+  .cromo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+    gap: 14px;
+  }
+
+  .cromo-card {
+    background: var(--bg-card);
+    border: 3px solid var(--ink);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 12px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .cromo-card.locked {
+    background: var(--bg-cream);
+    opacity: 0.55;
+  }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(43, 33, 24, 0.72);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 100;
+  }
+
+  .modal-backdrop.open { display: flex; }
+
+  .modal-box {
+    background: var(--bg-paper);
+    border: 4px solid var(--ink);
+    border-radius: var(--radius);
+    box-shadow: 8px 8px 0 var(--ink);
+    max-width: 860px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 20px;
+  }
+
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+    border-bottom: 3px solid var(--ink);
+    padding-bottom: 10px;
+  }
+
+  .tab-btn {
+    padding: 7px 12px;
+    border: 2px solid var(--ink);
+    background: var(--bg-cream);
+    font-weight: 800;
+    cursor: pointer;
+    border-radius: 4px;
+  }
+
+  .tab-btn.active {
+    background: var(--primary);
+    color: var(--bg-paper);
+  }
+
+  table.retro-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    background: var(--bg-card);
+  }
+
+  table.retro-table th, table.retro-table td {
+    border: 2px solid var(--ink);
+    padding: 7px 9px;
+    text-align: left;
+  }
+
+  table.retro-table th {
+    background: var(--bg-cream);
+    font-family: var(--font-pixel);
+    font-size: 0.8rem;
+  }
+
+  /* Roster Turn Bar & Course Groups */
+  .roster-turn-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--accent-light);
+    border: 3px solid var(--ink);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    font-weight: 800;
+  }
+
+  .course-cycle-group {
+    margin-bottom: 14px;
+  }
+
+  .course-cycle-title {
+    font-family: var(--font-pixel);
+    font-size: 0.85rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: var(--primary);
+    margin: 0 0 8px;
+    letter-spacing: 0.5px;
+  }
+
+  .course-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 10px;
+  }
+
+  .student-chip-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .student-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 9px;
+    border: 2px solid var(--ink);
+    border-radius: 4px;
+    background: var(--bg-card);
+    font-size: 0.84rem;
+    font-weight: 800;
+  }
+
+  .student-chip.done {
+    background: #C8E3CE;
+    text-decoration: line-through;
+    opacity: 0.75;
+  }
+
+  .student-chip.current {
+    background: var(--accent-light);
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* Paper & Pencil Challenge Box */
+  .paper-challenge-card {
+    background: #FAF5E6;
+    border: 4px dashed var(--secondary);
+    border-radius: var(--radius);
+    padding: 20px;
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  /* Print Stylesheet for A4 Teacher Evaluation Sheet */
+  @media print {
+    body * { visibility: hidden; }
+    #printArea, #printArea * { visibility: visible; }
+    #printArea {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      background: #FFFFFF !important;
+      color: #000000 !important;
+      padding: 12mm;
+    }
+    .no-print { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="azulejo-strip"></div>
+
+<header class="topbar">
+  <div class="brand" onclick="App.goHome()" title="Volver al inicio">
+    <div class="brand-badge" id="brandIcon"></div>
+    <div>
+      <div class="brand-title">OFICIOS DEL SUR</div>
+      <div class="brand-sub">Aventura Retro · Huelva y Andalucía</div>
+    </div>
+  </div>
+  <div class="topbar-actions">
+    <button class="btn btn-sm btn-primary" id="btnRosterTop" onclick="App.openRosterModal()">👩‍🏫 Mi Clase</button>
+    <button class="btn btn-sm" id="btnMochila" onclick="App.openBackpack()">🎒 Mochila (<span id="topCromoCount">0</span>)</button>
+    <button class="btn btn-sm btn-accent" id="btnBonus3DTop" onclick="App.openRunner3D()" style="display:none;">🏃 Bonus 3D</button>
+    <button class="btn btn-sm" id="btnAudioModal" onclick="App.openAudioModal()">🔊 Audio</button>
+    <button class="btn btn-sm btn-secondary" onclick="App.openTeacherModal()">📋 Docente / Aula</button>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- SCREEN 1: HOME / SETUP -->
+  <section id="screen-home" class="screen active">
+    <div class="hero-poster">
+      <div class="hero-kicker">EDICIÓN ESCOLAR · INFANTIL Y PRIMARIA · 100% OFFLINE</div>
+      <h1 class="hero-title">OFICIOS DEL SUR: AVENTURA RETRO</h1>
+      <p class="hero-desc">
+        Explora Huelva, Andalucía y España descubriendo profesiones en igualdad. Resuelve acertijos, completa retos de papel y lápiz, colecciona cromos y desbloquea la carrera 3D por Doñana y el Muelle.
+      </p>
+      <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
+        <button class="btn btn-primary btn-lg" onclick="App.startSelectedMode()">▶ ¡EMPEZAR AVENTURA!</button>
+        <button class="btn btn-marine btn-lg" onclick="App.openOnlineModal()">🌐 Sala Online (Casa)</button>
+      </div>
+    </div>
+
+    <!-- Student Profile Bar -->
+    <div class="profile-bar">
+      <strong>👤 Perfil de clase:</strong>
+      <input type="text" id="studentName" class="input-retro" placeholder="Nombre o iniciales (ej. Lucía M.)" maxlength="28">
+      <input type="text" id="studentClass" class="input-retro" placeholder="Clase (ej. 3ºB)" maxlength="14" style="width:130px;">
+      <button class="btn btn-sm btn-accent" onclick="App.openRosterModal()">📋 Lista de Alumnos (<span id="homeRosterCount">0</span>)</button>
+      <label style="display:inline-flex; align-items:center; gap:6px; font-weight:800; cursor:pointer; margin-left:auto;">
+        <input type="checkbox" id="chkPaperChallenges" checked onchange="App.togglePaperChallenges(this.checked)">
+        ✏️ Retos de Papel y Lápiz
+      </label>
+    </div>
+
+    <!-- Age Selector -->
+    <div class="panel">
+      <div class="panel-header">
+        <h2 class="pixel-title">1. Elige ciclo y curso exacto</h2>
+        <span style="font-size:0.86rem; color:var(--ink-soft); font-weight:700;">Adapta lectura, voz y nivel de matemáticas por curso</span>
+      </div>
+      <div id="ageSelectorGrid"></div>
+    </div>
+
+    <!-- Mode Selector -->
+    <div class="panel">
+      <div class="panel-header">
+        <h2 class="pixel-title">2. Elige modo de juego</h2>
+        <span style="font-size:0.86rem; color:var(--ink-soft); font-weight:700;">Compatible con PDI táctil y tablet</span>
+      </div>
+      <div class="grid-4" id="modeSelectorGrid"></div>
+    </div>
+  </section>
+
+  <!-- SCREEN 2: WORLD MAP -->
+  <section id="screen-map" class="screen">
+    <div class="panel">
+      <div class="panel-header">
+        <div>
+          <h2 class="pixel-title">🗺️ Mapa de Mundos</h2>
+          <div id="mapSubtitle" style="font-size:0.9rem; color:var(--ink-soft); font-weight:700;"></div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-accent btn-sm" id="btnMapBonus3D" onclick="App.openRunner3D()">🏃 Minijuego 3D (<span id="bonus3DStatus">Consigue 3 cromos</span>)</button>
+          <button class="btn btn-sm" onclick="App.goHome()">⬅ Inicio</button>
+        </div>
+      </div>
+      <div class="grid-2" id="worldsGrid"></div>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: GAMEPLAY (INDIVIDUAL / GRUPAL / ONLINE) -->
+  <section id="screen-play" class="screen">
+    <div class="hud-bar">
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <span class="hud-pill" id="hudWorld">Mundo</span>
+        <span class="hud-pill" id="hudProgress">Reto 1/5</span>
+        <span class="hud-pill" id="hudScore">⭐ 0 pts</span>
+        <span class="hud-pill" id="hudTimer" style="display:none; background:var(--accent-light);">⏱️ 60s</span>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-sm btn-accent" id="btnGiantHint" onclick="App.triggerGiantHint()" style="display:none;">💡 Pista Gigante</button>
+        <button class="btn btn-sm" onclick="App.speakCurrentQuestion()">🔊 Escuchar</button>
+        <button class="btn btn-sm" onclick="App.exitPlay()">🗺️ Mapa</button>
+      </div>
+    </div>
+
+    <!-- Roster Active Student Turn Bar -->
+    <div id="rosterTurnBar" class="roster-turn-bar" style="display:none;"></div>
+
+    <!-- Group Mode Teams Bar -->
+    <div id="groupTeamsBar" class="teams-bar" style="display:none;"></div>
+
+    <!-- Question Stage -->
+    <div class="question-stage" id="questionStage">
+      <div id="assemblyBadge" style="display:none; margin-bottom:8px;">
+        <span class="selector-tag" style="background:var(--accent-light);">☀️ MODO ASAMBLEA INFANTIL · ESCUCHA Y TOCA</span>
+      </div>
+      <div class="visual-cue-box" id="visualCueBox"></div>
+      <div class="question-text" id="questionText">Cargando acertijo...</div>
+      <div class="options-grid" id="optionsGrid"></div>
+      <div class="feedback-box" id="feedbackBox"></div>
+    </div>
+
+    <!-- Paper & Pencil Hybrid Challenge Stage -->
+    <div class="paper-challenge-card" id="paperStage" style="display:none;">
+      <span class="selector-tag" style="background:var(--secondary); color:var(--bg-paper);">✏️ RETO DE TALLER · PAPEL Y LÁPIZ</span>
+      <h2 class="pixel-title" style="margin:12px 0 8px;" id="paperTitle">¡Saca tu cuaderno!</h2>
+      <p id="paperPrompt" style="font-size:1.15rem; font-weight:800; margin-bottom:16px;"></p>
+      <div id="paperNumericWrap" style="display:none; margin-bottom:14px;">
+        <input type="number" step="0.5" id="paperNumericInput" class="input-retro" placeholder="Escribe el resultado..." style="width:200px; text-align:center; font-size:1.1rem;">
+        <button class="btn btn-primary" onclick="App.validatePaperNumeric()">Comprobar</button>
+      </div>
+      <div id="paperFeedback" style="font-weight:800; margin-bottom:12px; min-height:22px;"></div>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <button class="btn btn-primary btn-lg" id="btnPaperDone" onclick="App.completePaperChallenge()">✅ Hecho / Validado por la clase</button>
+        <button class="btn btn-sm" onclick="App.skipPaperChallenge()">Saltar reto</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 4: DUEL MODE (PDI SPLIT SCREEN) -->
+  <section id="screen-duel" class="screen">
+    <div class="hud-bar">
+      <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+        <span class="hud-pill">⚔️ MODO DUELO PDI</span>
+        <span class="hud-pill" id="duelRoundPill">Ronda 1 / 6</span>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-sm btn-accent" onclick="App.startDuel()">🔄 Revancha</button>
+        <button class="btn btn-sm" onclick="App.goHome()">⬅ Inicio</button>
+      </div>
+    </div>
+    <div class="duel-wrap" id="duelWrap">
+      <div class="duel-side p1" id="duelP1"></div>
+      <div class="duel-side p2" id="duelP2"></div>
+    </div>
+  </section>
+
+  <!-- SCREEN 5: 3D BONUS RUNNER (CRASH BANDICOOT STYLE) -->
+  <section id="screen-runner" class="screen">
+    <div class="panel" style="padding:14px;">
+      <div class="panel-header" style="margin-bottom:10px;">
+        <div>
+          <h2 class="pixel-title">🏃 CARRERA 3D: SENDEROS DE HUELVA</h2>
+          <div style="font-size:0.86rem; font-weight:700; color:var(--ink-soft);">Esquiva cajas y vallas · Salta con Espacio/Arriba · Recoge objetos de oficios</div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <select id="runnerThemeSelect" class="input-retro" onchange="Runner3D.setTheme(this.value)">
+            <option value="muelle">⚓ Muelle de Huelva</option>
+            <option value="donana">🌲 Sendero de Doñana</option>
+            <option value="sierra">⛰️ Sierra y Riotinto</option>
+          </select>
+          <button class="btn btn-sm" onclick="App.closeRunner3D()">🗺️ Volver</button>
+        </div>
+      </div>
+
+      <div class="runner-wrap">
+        <canvas id="runnerCanvas" width="800" height="500"></canvas>
+        <div class="runner-controls">
+          <button class="btn btn-primary" onpointerdown="Runner3D.moveLeft()">⬅ Izq</button>
+          <button class="btn btn-accent" onpointerdown="Runner3D.jump()">⬆ SALTAR</button>
+          <button class="btn btn-primary" onpointerdown="Runner3D.moveRight()">Der ➡</button>
+          <button class="btn btn-secondary" id="btnRunnerStart" onclick="Runner3D.start()">▶ Jugar</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- MODAL: BACKPACK & CROMOS ALBUM -->
+<div class="modal-backdrop" id="modal-backpack">
+  <div class="modal-box">
+    <div class="panel-header">
+      <h2 class="pixel-title">🎒 Mochila de Oficios y Álbum de Cromos</h2>
+      <button class="btn btn-sm" onclick="App.closeModal('modal-backpack')">✖ Cerrar</button>
+    </div>
+    <p id="backpackSummary" style="font-weight:700; margin-top:0;"></p>
+    <div class="cromo-grid" id="backpackGrid"></div>
+  </div>
+</div>
+
+<!-- MODAL: AUDIO SETTINGS -->
+<div class="modal-backdrop" id="modal-audio">
+  <div class="modal-box" style="max-width:540px;">
+    <div class="panel-header">
+      <h2 class="pixel-title">🔊 Audio y Música Retro</h2>
+      <button class="btn btn-sm" onclick="App.closeModal('modal-audio')">✖ Cerrar</button>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:14px;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong>Música de aventura (16-bit)</strong>
+        <button class="btn btn-sm btn-primary" id="btnToggleMusic" onclick="AudioEngine.toggleMusic()">🎵 Activar Música</button>
+      </div>
+      <label><strong>Volumen Música:</strong> <input type="range" min="0" max="1" step="0.05" value="0.35" oninput="AudioEngine.setMusicVol(this.value)" style="width:100%;"></label>
+      <label><strong>Volumen Efectos (SFX):</strong> <input type="range" min="0" max="1" step="0.05" value="0.6" oninput="AudioEngine.setSfxVol(this.value)" style="width:100%;"></label>
+      <label><strong>Volumen Voz (Lectura):</strong> <input type="range" min="0" max="1" step="0.05" value="0.9" oninput="SpeechEngine.setVolume(this.value)" style="width:100%;"></label>
+      <label style="display:flex; align-items:center; gap:8px; font-weight:800;">
+        <input type="checkbox" id="chkAutoVoice" checked onchange="SpeechEngine.setEnabled(this.checked)">
+        Leer preguntas y felicitaciones en voz alta (Español)
+      </label>
+      <hr style="border:none; border-top:2px dashed var(--ink-soft);">
+      <div>
+        <strong>📂 Cargar música propia (MP3 / WAV / OGG):</strong>
+        <p style="font-size:0.84rem; margin:4px 0 8px; color:var(--ink-soft);">Sustituye la música sintetizada por un archivo de tu ordenador (solo local).</p>
+        <input type="file" accept="audio/*" class="input-retro" style="width:100%;" onchange="AudioEngine.loadCustomAudio(this)">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: ONLINE ROOM (PARA CASA) -->
+<div class="modal-backdrop" id="modal-online">
+  <div class="modal-box" style="max-width:640px;">
+    <div class="panel-header">
+      <h2 class="pixel-title">🌐 Sala Online (Para jugar desde casa)</h2>
+      <button class="btn btn-sm" onclick="App.closeModal('modal-online')">✖ Cerrar</button>
+    </div>
+    <p style="margin-top:0; font-weight:600;">Comparte un código o enlace con el alumnado para practicar desde casa con cuenta regresiva y ranking persistente.</p>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+      <input type="text" id="onlineRoomCode" class="input-retro" value="HUELVA24" placeholder="Código de sala" style="width:160px; text-transform:uppercase;">
+      <select id="onlineAgeSelect" class="input-retro" onchange="App.updateOnlineShareUrl()">
+        <option value="inf3">Infantil 3 años</option>
+        <option value="inf4">Infantil 4 años</option>
+        <option value="inf5">Infantil 5 años</option>
+        <option value="p1">1º Primaria</option>
+        <option value="p2">2º Primaria</option>
+        <option value="p3" selected>3º Primaria</option>
+        <option value="p4">4º Primaria</option>
+        <option value="p5">5º Primaria</option>
+        <option value="p6">6º Primaria</option>
+      </select>
+      <button class="btn btn-primary" onclick="App.startOnlineRoom()">▶ Entrar a la Sala</button>
+    </div>
+    <div style="background:var(--bg-cream); border:2px solid var(--ink); padding:10px; border-radius:4px; margin-bottom:14px;">
+      <strong>Enlace compartible:</strong>
+      <div id="onlineShareUrl" style="font-family:var(--font-pixel); font-size:0.82rem; word-break:break-all; margin:6px 0;"></div>
+      <button class="btn btn-sm btn-accent" onclick="App.copyOnlineLink()">📋 Copiar enlace</button>
+    </div>
+    <h3 class="pixel-title" style="font-size:0.95rem; margin-bottom:8px;">🏆 Ranking de la Sala</h3>
+    <table class="retro-table" id="onlineRankingTable">
+      <thead><tr><th>#</th><th>Alumno/a</th><th>Nivel</th><th>Puntos</th><th>Fecha</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- MODAL: CLASSROOM ROSTER & STUDENT TURNS -->
+<div class="modal-backdrop" id="modal-roster">
+  <div class="modal-box" style="max-width:680px;">
+    <div class="panel-header">
+      <h2 class="pixel-title">👩‍🏫 Mi Clase y Turnos de Alumnado</h2>
+      <button class="btn btn-sm" onclick="App.closeModal('modal-roster')">✖ Cerrar</button>
+    </div>
+    <p style="margin-top:0; font-size:0.9rem; font-weight:600;">
+      Añade tus clases con la lista de alumnos/as. Durante la partida podrán salir <strong>todos en orden</strong> o <strong>aleatoriamente sin repetir</strong> hasta que participen todos.
+    </p>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:12px;">
+      <select id="rosterClassSelect" class="input-retro" onchange="RosterManager.selectClass(this.value)"></select>
+      <input type="text" id="rosterNewClassName" class="input-retro" placeholder="Nueva clase (ej. 4ºA)" style="width:180px;">
+      <button class="btn btn-sm btn-primary" onclick="RosterManager.createClass()">➕ Crear clase</button>
+      <button class="btn btn-sm btn-secondary" onclick="RosterManager.deleteCurrentClass()">🗑️ Borrar clase</button>
+    </div>
+
+    <label style="display:block; font-weight:800; margin-bottom:6px;">Lista de alumnos/as (uno por línea o separados por comas):</label>
+    <textarea id="rosterStudentsInput" class="input-retro" rows="5" style="width:100%;" placeholder="Lucía M.&#10;Hugo R.&#10;Sofía G.&#10;Mateo P."></textarea>
+
+    <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin:12px 0;">
+      <label style="font-weight:800;">Modo de salida:
+        <select id="rosterModeSelect" class="input-retro" onchange="RosterManager.setMode(this.value)">
+          <option value="todos">📋 Todos en orden (1º al último)</option>
+          <option value="aleatorio">🎲 Aleatorio sin repetir (todos salen)</option>
+          <option value="libre">👤 Desactivado (manual)</option>
+        </select>
+      </label>
+      <label style="display:inline-flex; align-items:center; gap:6px; font-weight:800; cursor:pointer;">
+        <input type="checkbox" id="rosterAutoAdvance" checked onchange="RosterManager.setAutoAdvance(this.checked)">
+        Cambiar automáticamente en cada reto
+      </label>
+    </div>
+
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+      <button class="btn btn-primary" onclick="RosterManager.saveStudentsFromUI()">💾 Guardar lista</button>
+      <button class="btn btn-accent" onclick="RosterManager.pickNextStudent(true)">🎲 Sacar alumno/a ahora</button>
+      <button class="btn btn-sm" onclick="RosterManager.resetRound()">🔄 Reiniciar ronda</button>
+    </div>
+
+    <div id="rosterPreviewBox" style="background:var(--bg-cream); border:2px solid var(--ink); border-radius:4px; padding:10px;">
+      <div id="rosterCurrentBanner" style="font-weight:900; font-size:1.05rem; margin-bottom:6px;"></div>
+      <div class="student-chip-list" id="rosterChipList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: TEACHER / DOCENTE PANEL -->
+<div class="modal-backdrop" id="modal-teacher">
+  <div class="modal-box">
+    <div class="panel-header no-print">
+      <h2 class="pixel-title">📋 Panel Docente y Evaluación LOMLOE</h2>
+      <button class="btn btn-sm" onclick="App.closeModal('modal-teacher')">✖ Cerrar</button>
+    </div>
+
+    <div class="tabs no-print">
+      <button class="tab-btn active" onclick="App.switchTeacherTab('eval', this)">📊 Registro y Evaluación</button>
+      <button class="tab-btn" onclick="App.switchTeacherTab('json', this)">🧩 Cargar mis profesiones (JSON)</button>
+      <button class="tab-btn" onclick="App.switchTeacherTab('config', this)">⚙️ Opciones de Aula</button>
+    </div>
+
+    <!-- TAB 1: EVALUATION & PRINTABLE REPORT -->
+    <div id="teacher-tab-eval">
+      <div class="no-print" style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:14px;">
+        <label><strong>Comunidad Autónoma:</strong>
+          <select id="ccaaSelect" class="input-retro" onchange="App.renderTeacherReport()"></select>
+        </label>
+        <button class="btn btn-sm btn-primary" onclick="window.print()">🖨️ Exportar PDF (A4)</button>
+        <button class="btn btn-sm btn-accent" onclick="App.sendEmailSummary()">✉️ Enviar por Email</button>
+        <button class="btn btn-sm btn-secondary" onclick="App.clearRecords()">🗑️ Borrar registro</button>
+      </div>
+
+      <div id="printArea">
+        <h3 class="pixel-title" style="margin:0 0 6px;">Ficha de Evaluación · OFICIOS DEL SUR</h3>
+        <p id="evalMetaInfo" style="font-size:0.86rem; margin:0 0 12px;"></p>
+
+        <h4 style="margin:10px 0 6px;">Criterios de Evaluación asociados (<span id="evalCcaaName">Andalucía</span>):</h4>
+        <div id="evalCriteriaBox" style="background:var(--bg-cream); border:2px solid var(--ink); padding:10px; border-radius:4px; font-size:0.85rem; margin-bottom:14px;"></div>
+
+        <h4 style="margin:10px 0 6px;">Historial del Alumnado / Equipos:</h4>
+        <table class="retro-table" id="teacherRecordsTable">
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Alumno/a</th>
+              <th>Curso</th>
+              <th>Modo</th>
+              <th>Mundo</th>
+              <th>Cromos</th>
+              <th>Acierto</th>
+              <th>Papel</th>
+              <th>3D</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 2: JSON EDITOR -->
+    <div id="teacher-tab-json" style="display:none;">
+      <p style="margin-top:0; font-size:0.9rem; font-weight:600;">
+        Pega aquí un objeto JSON con nuevas profesiones o retos de papel y lápiz para añadirlos al juego sin tocar el código.
+      </p>
+      <textarea id="customJsonInput" class="input-retro" rows="12" style="width:100%; font-family:var(--font-pixel); font-size:0.82rem;"></textarea>
+      <div style="display:flex; gap:10px; margin-top:10px; flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="App.importCustomJson()">💾 Guardar y Aplicar JSON</button>
+        <button class="btn btn-sm" onclick="App.loadSampleJson()">📄 Ver ejemplo JSON</button>
+        <button class="btn btn-sm btn-secondary" onclick="App.resetCustomJson()">↩ Restaurar banco original</button>
+      </div>
+      <div id="jsonStatusMsg" style="margin-top:8px; font-weight:800;"></div>
+    </div>
+
+    <!-- TAB 3: CLASSROOM CONFIG -->
+    <div id="teacher-tab-config" style="display:none;">
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <label style="font-weight:800; display:flex; align-items:center; gap:8px;">
+          <input type="checkbox" id="cfgUnlockAll" onchange="App.toggleUnlockAll(this.checked)">
+          🔓 Desbloquear los 4 Mundos y el Minijuego 3D desde el principio (ideal para sesiones cortas en aula)
+        </label>
+        <label style="font-weight:800; display:flex; align-items:center; gap:8px;">
+          <input type="checkbox" id="cfgPaperMode" checked onchange="App.togglePaperChallenges(this.checked)">
+          ✏️ Activar Retos de Papel y Lápiz entre preguntas
+        </label>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ==========================================================================
+   1. SVG RETRO ICON LIBRARY (100% OFFLINE, WARM RETRO PALETTE)
+   ========================================================================== */
+const ICONS = {
+  sun: `<svg viewBox="0 0 64 64" width="100%" height="100%"><circle cx="32" cy="32" r="14" fill="#D49B2A" stroke="#2B2118" stroke-width="3"/><g stroke="#2B2118" stroke-width="3" stroke-linecap="round"><line x1="32" y1="6" x2="32" y2="13"/><line x1="32" y1="51" x2="32" y2="58"/><line x1="6" y1="32" x2="13" y2="32"/><line x1="51" y1="32" x2="58" y2="32"/><line x1="14" y1="14" x2="19" y2="19"/><line x1="45" y1="45" x2="50" y2="50"/><line x1="50" y1="14" x2="45" y2="19"/><line x1="19" y1="45" x2="14" y2="50"/></g></svg>`,
+  crane: `<svg viewBox="0 0 64 64" width="100%" height="100%"><rect x="8" y="48" width="48" height="8" fill="#2C5E7A" stroke="#2B2118" stroke-width="3"/><rect x="14" y="14" width="8" height="34" fill="#D49B2A" stroke="#2B2118" stroke-width="3"/><rect x="10" y="12" width="44" height="7" fill="#B54D32" stroke="#2B2118" stroke-width="3"/><line x1="44" y1="19" x2="44" y2="34" stroke="#2B2118" stroke-width="3"/><rect x="35" y="34" width="18" height="12" fill="#2E5A3E" stroke="#2B2118" stroke-width="3"/></svg>`,
+  anchor: `<svg viewBox="0 0 64 64" width="100%" height="100%"><circle cx="32" cy="14" r="6" fill="#D49B2A" stroke="#2B2118" stroke-width="3"/><line x1="32" y1="20" x2="32" y2="52" stroke="#2B2118" stroke-width="4"/><line x1="20" y1="28" x2="44" y2="28" stroke="#2B2118" stroke-width="4"/><path d="M14 38 C14 54, 50 54, 50 38" fill="none" stroke="#2C5E7A" stroke-width="5" stroke-linecap="round"/><path d="M14 38 C14 54, 50 54, 50 38" fill="none" stroke="#2B2118" stroke-width="2"/></svg>`,
+  pottery: `<svg viewBox="0 0 64 64" width="100%" height="100%"><path d="M24 12 L40 12 L38 22 C48 26 50 44 42 54 L22 54 C14 44 16 26 26 22 Z" fill="#B54D32" stroke="#2B2118" stroke-width="3"/><path d="M19 36 L45 36" stroke="#D49B2A" stroke-width="4"/><path d="M21 44 L43 44" stroke="#F3EDE0" stroke-width="3"/></svg>`,
+  compass: `<svg viewBox="0 0 64 64" width="100%" height="100%"><circle cx="32" cy="34" r="22" fill="#E8DFCC" stroke="#2B2118" stroke-width="3"/><circle cx="32" cy="34" r="17" fill="#FAF6EC" stroke="#2B2118" stroke-width="2"/><polygon points="32,19 37,34 32,31 27,34" fill="#B54D32" stroke="#2B2118" stroke-width="2"/><polygon points="32,49 37,34 32,37 27,34" fill="#2C5E7A" stroke="#2B2118" stroke-width="2"/><circle cx="32" cy="10" r="4" fill="#D49B2A" stroke="#2B2118" stroke-width="2"/></svg>`,
+  chef: `<svg viewBox="0 0 64 64" width="100%" height="100%"><path d="M18 32 C10 32 10 18 20 18 C22 10 42 10 44 18 C54 18 54 32 46 32 Z" fill="#FAF6EC" stroke="#2B2118" stroke-width="3"/><rect x="18" y="32" width="28" height="10" fill="#E8DFCC" stroke="#2B2118" stroke-width="3"/><rect x="14" y="46" width="36" height="8" rx="3" fill="#B54D32" stroke="#2B2118" stroke-width="3"/></svg>`,
+  strawberry: `<svg viewBox="0 0 64 64" width="100%" height="100%"><path d="M32 56 C16 48 14 26 24 20 C28 18 36 18 40 20 C50 26 48 48 32 56 Z" fill="#B54D32" stroke="#2B2118" stroke-width="3"/><path d="M22 20 L32 10 L42 20 L32 24 Z" fill="#2E5A3E" stroke="#2B2118" stroke-width="3"/><circle cx="26" cy="32" r="2" fill="#F3EDE0"/><circle cx="38" cy="32" r="2" fill="#F3EDE0"/><circle cx="32" cy="40" r="2" fill="#F3EDE0"/><circle cx="28" cy="46" r="2" fill="#F3EDE0"/><circle cx="36" cy="46" r="2" fill="#F3EDE0"/></svg>`,
+  honey: `<svg viewBox="0 0 64 64" width="100%" height="100%"><rect x="18" y="20" width="28" height="34" rx="8" fill="#D49B2A" stroke="#2B2118" stroke-width="3"/><rect x="20" y="12" width="24" height="8" rx="2" fill="#B54D32" stroke="#2B2118" stroke-width="3"/><polygon points="32,27 38,31 38,38 32,42 26,38 26,31" fill="#F3EDE0" stroke="#2B2118" stroke-width="2"/></svg>`,
+  salt: `<svg viewBox="0 0 64 64" width="100%" height="100%"><polygon points="10,50 32,16 54,50" fill="#FAF6EC" stroke="#2B2118" stroke-width="3"/><polygon points="24,50 38,28 54,50" fill="#E8DFCC" stroke="#2B2118" stroke-width="2"/><rect x="8" y="50" width="48" height="6" fill="#2C5E7A" stroke="#2B2118" stroke-width="3"/></svg>`,
+  pickaxe: `<svg viewBox="0 0 64 64" width="100%" height="100%"><line x1="16" y1="50" x2="46" y2="20" stroke="#B54D32" stroke-width="6" stroke-linecap="round"/><line x1="16" y1="50" x2="46" y2="20" stroke="#2B2118" stroke-width="2"/><path d="M28 12 C42 12 52 22 52 36 L44 32 C44 24 38 18 30 18 Z" fill="#59483A" stroke="#2B2118" stroke-width="3"/></svg>`,
+  binoculars: `<svg viewBox="0 0 64 64" width="100%" height="100%"><rect x="12" y="20" width="16" height="28" rx="4" fill="#2E5A3E" stroke="#2B2118" stroke-width="3"/><rect x="36" y="20" width="16" height="28" rx="4" fill="#2E5A3E" stroke="#2B2118" stroke-width="3"/><rect x="28" y="26" width="8" height="8" fill="#D49B2A" stroke="#2B2118" stroke-width="3"/><circle cx="20" cy="44" r="5" fill="#2C5E7A" stroke="#2B2118" stroke-width="2"/><circle cx="44" cy="44" r="5" fill="#2C5E7A" stroke="#2B2118" stroke-width="2"/></svg>`,
+  olive: `<svg viewBox="0 0 64 64" width="100%" height="100%"><path d="M14 48 Q32 32 50 14" fill="none" stroke="#2B2118" stroke-width="4"/><ellipse cx="26" cy="28" rx="7" ry="10" transform="rotate(-20 26 28)" fill="#2E5A3E" stroke="#2B2118" stroke-width="3"/><ellipse cx="40" cy="36" rx="7" ry="10" transform="rotate(20 40 36)" fill="#2E5A3E" stroke="#2B2118" stroke-width="3"/><circle cx="32" cy="48" r="6" fill="#D49B2A" stroke="#2B2118" stroke-width="3"/></svg>`,
+  guitar: `<svg viewBox="0 0 64 64" width="100%" height="100%"><line x1="36" y1="28" x2="54" y2="10" stroke="#2B2118" stroke-width="6" stroke-linecap="round"/><circle cx="24" cy="42" r="14" fill="#D49B2A" stroke="#2B2118" stroke-width="3"/><circle cx="34" cy="30" r="9" fill="#D49B2A" stroke="#2B2118" stroke-width="3"/><circle cx="28" cy="38" r="4" fill="#2B2118"/></svg>`,
+  arch: `<svg viewBox="0 0 64 64" width="100%" height="100%"><rect x="10" y="12" width="44" height="42" fill="#B54D32" stroke="#2B2118" stroke-width="3"/><path d="M20 54 L20 34 C20 22 44 22 44 34 L44 54 Z" fill="#F3EDE0" stroke="#2B2118" stroke-width="3"/><rect x="14" y="16" width="36" height="6" fill="#D49B2A" stroke="#2B2118" stroke-width="2"/></svg>`,
+  plane: `<svg viewBox="0 0 64 64" width="100%" height="100%"><polygon points="32,8 38,26 56,34 56,40 38,36 36,48 44,54 44,58 32,54 20,58 20,54 28,48 26,36 8,40 8,34 26,26" fill="#2C5E7A" stroke="#2B2118" stroke-width="3"/></svg>`,
+  cheese: `<svg viewBox="0 0 64 64" width="100%" height="100%"><polygon points="10,46 54,46 54,26 26,16 10,26" fill="#D49B2A" stroke="#2B2118" stroke-width="3"/><circle cx="24" cy="36" r="4" fill="#E8DFCC" stroke="#2B2118" stroke-width="2"/><circle cx="40" cy="38" r="3" fill="#E8DFCC" stroke="#2B2118" stroke-width="2"/><circle cx="34" cy="28" r="2.5" fill="#E8DFCC" stroke="#2B2118" stroke-width="2"/></svg>`,
+  lighthouse: `<svg viewBox="0 0 64 64" width="100%" height="100%"><polygon points="24,54 40,54 36,20 28,20" fill="#FAF6EC" stroke="#2B2118" stroke-width="3"/><rect x="26" y="30" width="12" height="8" fill="#B54D32" stroke="#2B2118" stroke-width="2"/><rect x="26" y="12" width="12" height="8" fill="#D49B2A" stroke="#2B2118" stroke-width="3"/><polygon points="24,12 32,6 40,12" fill="#2C5E7A" stroke="#2B2118" stroke-width="3"/></svg>`,
+  windmill: `<svg viewBox="0 0 64 64" width="100%" height="100%"><line x1="32" y1="28" x2="32" y2="56" stroke="#2B2118" stroke-width="5"/><polygon points="32,28 28,8 36,8" fill="#2E5A3E" stroke="#2B2118" stroke-width="2"/><polygon points="32,28 50,38 46,44" fill="#2E5A3E" stroke="#2B2118" stroke-width="2"/><polygon points="32,28 14,38 18,44" fill="#2E5A3E" stroke="#2B2118" stroke-width="2"/><circle cx="32" cy="28" r="4" fill="#D49B2A" stroke="#2B2118" stroke-width="2"/></svg>`,
+  microscope: `<svg viewBox="0 0 64 64" width="100%" height="100%"><rect x="16" y="50" width="32" height="6" fill="#2B2118"/><path d="M24 50 L24 38 C24 24 40 24 40 34" fill="none" stroke="#2C5E7A" stroke-width="5"/><rect x="30" y="12" width="10" height="22" transform="rotate(20 35 23)" fill="#D49B2A" stroke="#2B2118" stroke-width="3"/><line x1="20" y1="42" x2="42" y2="42" stroke="#2B2118" stroke-width="3"/></svg>`
+};
+
+/* ==========================================================================
+   2. GAME DATA BANK (SEPARATED JSON STRUCTURE)
+   ========================================================================== */
+const DEFAULT_GAME_DATA = {
+  ages: [
+    { id: "inf3", cycle: "Educación Infantil", bracket: "infantil", label: "Infantil 3 años", tag: "3 AÑOS · VISUAL", desc: "Siluetas grandes, voz automática, Modo Asamblea y conteo hasta 3." },
+    { id: "inf4", cycle: "Educación Infantil", bracket: "infantil", label: "Infantil 4 años", tag: "4 AÑOS · VISUAL", desc: "Siluetas, voz automática, Pista Gigante y conteo hasta 5." },
+    { id: "inf5", cycle: "Educación Infantil", bracket: "infantil", label: "Infantil 5 años", tag: "5 AÑOS · VISUAL", desc: "Siluetas + palabras clave, voz automática y sumas visuales hasta 10." },
+    { id: "p1", cycle: "1º Ciclo de Primaria", bracket: "ciclo1", label: "1º de Primaria", tag: "1º PRIMARIA", desc: "Frases muy cortas con voz + sumas y restas sencillas sin llevar (hasta 20)." },
+    { id: "p2", cycle: "1º Ciclo de Primaria", bracket: "ciclo1", label: "2º de Primaria", tag: "2º PRIMARIA", desc: "Lectura apoyada + sumas/restas llevando e inicio de multiplicación (×2, ×5)." },
+    { id: "p3", cycle: "2º Ciclo de Primaria", bracket: "ciclo2", label: "3º de Primaria", tag: "3º PRIMARIA", desc: "Acertijos de lógica + multiplicaciones de una cifra, mitades y euros exactos." },
+    { id: "p4", cycle: "2º Ciclo de Primaria", bracket: "ciclo2", label: "4º de Primaria", tag: "4º PRIMARIA", desc: "Acertijos geográficos + decimales sencillos (3,5 kg), divisiones exactas y perímetros." },
+    { id: "p5", cycle: "3º Ciclo de Primaria", bracket: "ciclo3", label: "5º de Primaria", tag: "5º PRIMARIA", desc: "Deducción y sostenibilidad + divisiones de 2 cifras, fracciones y cambios de medida." },
+    { id: "p6", cycle: "3º Ciclo de Primaria", bracket: "ciclo3", label: "6º de Primaria", tag: "6º PRIMARIA", desc: "Reto avanzado + porcentajes, proporcionalidad, regla de tres y economía local." }
+  ],
+  modes: [
+    { id: "individual", label: "Modo Individual", tag: "AVENTURA", desc: "Recorre los 4 mundos, desbloquea cromos y juega al Bonus 3D." },
+    { id: "duelo", label: "Modo Duelo (PDI)", tag: "2 JUGADORES", desc: "Pantalla dividida táctil para 2 equipos a la vez en la pizarra digital." },
+    { id: "grupal", label: "Modo Grupal / Clase", tag: "4 EQUIPOS", desc: "Turnos rotativos (Azul, Verde, Albero, Terracota) y marcador de aula." },
+    { id: "online", label: "Sala Online (Casa)", tag: "CÓDIGO SALA", desc: "Reto con cuenta regresiva, enlace compartible y ranking persistente." }
+  ],
+  worlds: [
+    { id: "w1", name: "Mundo 1: Huelva Capital", theme: "marine", desc: "Puerto, ría, cerámica, historia del Descubrimiento y gastronomía choquera.", icon: "anchor" },
+    { id: "w2", name: "Mundo 2: Provincia de Huelva", theme: "warm", desc: "Frutos rojos de Moguer, Sierra de Aracena, salinas, Riotinto y Doñana.", icon: "strawberry" },
+    { id: "w3", name: "Mundo 3: Andalucía", theme: "warm", desc: "Olivares de Jaén, lutieres, arquitectura nazarí e ingeniería aeroespacial.", icon: "olive" },
+    { id: "w4", name: "Mundo 4: Resto de España", theme: "marine", desc: "Pastoreo y queserías, faros del Cantábrico, energías limpias y ciencia.", icon: "lighthouse" }
+  ],
+  professions: [
+    // MUNDO 1: HUELVA CAPITAL
+    {
+      id: "estibadora", world: "w1", name: "Estibadora del Puerto", objectName: "Grúa Portuaria", icon: "crane",
+      curiosity: "El Puerto de Huelva mueve millones de toneladas de mercancías cada año gracias a sus grúas gigantes.",
+      questions: {
+        infantil: { q: "¿Qué herramienta gigante usa la estibadora para mover cajas en el puerto?", opts: ["Grúa Portuaria", "Guitarra", "Miel"], ans: 0 },
+        ciclo1: { q: "La estibadora trabaja en el puerto de Huelva. ¿Qué usa para cargar los barcos?", opts: ["Una grúa gigante", "Un telescopio", "Un horno de pan"], ans: 0 },
+        ciclo2: { q: "En el Puerto de Huelva, ¿cuál es la misión principal de una estibadora?", opts: ["Organizar y cargar mercancías con seguridad en los barcos", "Plantar pinos en la sierra", "Pintar cuadros en el museo"], ans: 0 },
+        ciclo3: { q: "¿Por qué es clave la logística portuaria en Huelva para el comercio internacional?", opts: ["Conecta rutas marítimas del Atlántico con transporte terrestre", "Solo sirve para barcos de papel", "No tiene conexión con carreteras ni trenes"], ans: 0 }
+      }
+    },
+    {
+      id: "marinero", world: "w1", name: "Marinero de la Ría", objectName: "Ancla Atlántica", icon: "anchor",
+      curiosity: "La ría de Huelva nace de la unión de dos ríos famosos: el Tinto y el Odiel.",
+      questions: {
+        infantil: { q: "¿Qué objeto pesado sujeta el barco del marinero en el agua?", opts: ["Ancla Atlántica", "Fresa", "Queso"], ans: 0 },
+        ciclo1: { q: "El marinero navega por la ría de Huelva. ¿Qué suelta para frenar el barco?", opts: ["El ancla", "Un pincel", "Una cometa"], ans: 0 },
+        ciclo2: { q: "¿Qué dos ríos se unen en la ría donde navega nuestro marinero de Huelva?", opts: ["El Tinto y el Odiel", "El Ebro y el Duero", "El Miño y el Tajo"], ans: 0 },
+        ciclo3: { q: "Además de navegar, ¿qué medida sostenible aplican los marineros modernos en la ría?", opts: ["Respetar vedas biológicas y recoger residuos marinos", "Pescar sin límite todo el año", "Vaciar los barcos en las marismas"], ans: 0 }
+      }
+    },
+    {
+      id: "artesana", world: "w1", name: "Artesana Ceramista", objectName: "Vasija de Barro", icon: "pottery",
+      curiosity: "El barro cocido en horno tradicional conserva el agua fresca en los días de calor andaluz.",
+      questions: {
+        infantil: { q: "¿Qué hace la artesana con sus manos y barro en el taller?", opts: ["Vasija de Barro", "Avión", "Faro"], ans: 0 },
+        ciclo1: { q: "La artesana moldea barro húmedo en un torno. ¿Qué crea?", opts: ["Vasijas y platos", "Ruedas de coche", "Nubes de lluvia"], ans: 0 },
+        ciclo2: { q: "¿Qué paso necesita el barro moldeado por la artesana para volverse duro y resistente?", opts: ["Cocerlo a alta temperatura en un horno", "Meterlo en la nevera", "Mojarlo con agua salada"], ans: 0 },
+        ciclo3: { q: "¿Por qué un botijo de barro artesanal enfría el agua sin electricidad?", opts: ["Por la evaporación del agua a través de los poros de la arcilla", "Porque lleva pilas escondidas", "Porque el barro es más frío que el hielo"], ans: 0 }
+      }
+    },
+    {
+      id: "historiadora", world: "w1", name: "Historiadora Colombina", objectName: "Brújula Antigua", icon: "compass",
+      curiosity: "Desde Palos de la Frontera y el entorno de Huelva partieron las carabelas en 1492.",
+      questions: {
+        infantil: { q: "¿Qué objeto ayuda a saber dónde está el Norte en los mapas antiguos?", opts: ["Brújula Antigua", "Aceituna", "Pala"], ans: 0 },
+        ciclo1: { q: "La historiadora estudia los viajes antiguos. ¿Qué señala siempre la brújula?", opts: ["El Norte", "La hora de comer", "El color del mar"], ans: 0 },
+        ciclo2: { q: "¿Qué lugar cercano a Huelva investiga la historiadora por la salida de las carabelas en 1492?", opts: ["Palos de la Frontera y La Rábida", "Los Pirineos", "Las Islas Baleares"], ans: 0 },
+        ciclo3: { q: "¿Qué fuentes primarias analiza una historiadora para reconstruir los viajes atlánticos?", opts: ["Diarios de a bordo, cartas náuticas y archivos históricos", "Solo películas de ficción", "Únicamente redes sociales"], ans: 0 }
+      }
+    },
+    {
+      id: "cocinero", world: "w1", name: "Cocinero Choquero", objectName: "Gorro de Cocina", icon: "chef",
+      curiosity: "A la gente de Huelva se la llama cariñosamente 'choqueros' por el choco, una delicia de su costa.",
+      questions: {
+        infantil: { q: "¿Qué lleva en la cabeza el cocinero cuando prepara comida rica?", opts: ["Gorro de Cocina", "Ancla", "Pico"], ans: 0 },
+        ciclo1: { q: "El cocinero prepara recetas de Huelva. ¿Qué ingrediente típico viene del mar?", opts: ["El choco y la gamba", "La nieve", "El pino"], ans: 0 },
+        ciclo2: { q: "¿Por qué es importante que el cocinero use productos de kilómetro cero en Huelva?", opts: ["Son más frescos y apoyan a pescadores y agricultores locales", "Vienen en cohete espacial", "No necesitan lavarse"], ans: 0 },
+        ciclo3: { q: "En gastronomía sostenible, ¿qué ventaja tiene cocinar con productos de temporada locales?", opts: ["Reduce la huella de carbono del transporte y mejora el sabor", "Aumenta el uso de plásticos", "Hace que todos los platos sepan igual"], ans: 0 }
+      }
+    },
+
+    // MUNDO 2: PROVINCIA DE HUELVA
+    {
+      id: "agricultora", world: "w2", name: "Ingeniera Agrícola", objectName: "Fresa de Moguer", icon: "strawberry",
+      curiosity: "Huelva es uno de los mayores productores de frutos rojos (fresas, arándanos y frambuesas) de Europa.",
+      questions: {
+        infantil: { q: "¿Qué fruta roja y dulce se cultiva en los campos de Moguer y Palos?", opts: ["Fresa de Moguer", "Queso", "Brújula"], ans: 0 },
+        ciclo1: { q: "La ingeniera agrícola cuida el agua en el campo. ¿Qué fruta famosa crece en Huelva?", opts: ["Fresas y arándanos", "Cocos polares", "Plátanos de nieve"], ans: 0 },
+        ciclo2: { q: "¿Cómo ahorra agua la ingeniera agrícola en los cultivos de frutos rojos de Huelva?", opts: ["Usando riego por goteo controlado con sensores", "Regando con mangueras todo el día", "Esperando solo a que nieve"], ans: 0 },
+        ciclo3: { q: "¿Qué papel cumple la ingeniería agrícola moderna frente al cambio climático?", opts: ["Optimizar el riego, proteger el suelo y usar control biológico de plagas", "Eliminar todos los insectos polinizadores", "Desperdiciar agua subterránea"], ans: 0 }
+      }
+    },
+    {
+      id: "apicultor", world: "w2", name: "Apicultor de Aracena", objectName: "Tarro de Miel", icon: "honey",
+      curiosity: "En la Sierra de Aracena, las abejas polinizan flores de encina, castaño y romero.",
+      questions: {
+        infantil: { q: "¿Qué alimento dulce y dorado recoge el apicultor de las colmenas?", opts: ["Tarro de Miel", "Ancla", "Avión"], ans: 0 },
+        ciclo1: { q: "El apicultor cuida de las abejas en la Sierra de Aracena. ¿Qué producen?", opts: ["Miel y cera", "Sal marina", "Ladrillos"], ans: 0 },
+        ciclo2: { q: "Además de producir miel, ¿por qué son vitales las abejas que cuida el apicultor?", opts: ["Polinizan las flores para que nazcan frutos y semillas", "Fabrican electricidad", "Asustan a los lobos"], ans: 0 },
+        ciclo3: { q: "¿Qué amenaza preocupa más a los apicultores y biólogos en la actualidad?", opts: ["La pérdida de flora, pesticidas y el cambio en las estaciones", "Que las abejas aprendan a nadar", "El exceso de miel en el mar"], ans: 0 }
+      }
+    },
+    {
+      id: "salinera", world: "w2", name: "Salinera de Isla Cristina", objectName: "Montaña de Sal", icon: "salt",
+      curiosity: "El sol y el viento del Atlántico evaporan el agua de mar en las salinas dejando cristales de sal pura.",
+      questions: {
+        infantil: { q: "¿Qué polvo blanco y brillante recoge la salinera junto al mar?", opts: ["Montaña de Sal", "Fresa", "Guitarra"], ans: 0 },
+        ciclo1: { q: "En Isla Cristina el sol seca el agua del mar. ¿Qué queda en el suelo?", opts: ["Sal marina", "Chocolate", "Arena azul"], ans: 0 },
+        ciclo2: { q: "¿Qué dos elementos naturales ayudan a la salinera a obtener sal del agua de mar?", opts: ["El sol y el viento", "La nieve y el hielo", "El fuego de un volcán"], ans: 0 },
+        ciclo3: { q: "¿Por qué las salinas tradicionales de Huelva son también refugio de aves como flamencos?", opts: ["Forman humedales ricos en microorganismos donde se alimentan", "Porque a los flamencos les gusta el cemento", "Porque no hay agua en ellas"], ans: 0 }
+      }
+    },
+    {
+      id: "minera", world: "w2", name: "Geóloga de Riotinto", objectName: "Pico de Geología", icon: "pickaxe",
+      curiosity: "El río Tinto tiene un color rojo único por sus minerales de hierro, ¡y la NASA lo estudia porque se parece a Marte!",
+      questions: {
+        infantil: { q: "¿Qué herramienta usa la minera y geóloga para estudiar rocas en Riotinto?", opts: ["Pico de Geología", "Gorro de Cocina", "Miel"], ans: 0 },
+        ciclo1: { q: "La geóloga investiga las rocas de Riotinto. ¿De qué color es el agua del río Tinto?", opts: ["Rojiza por los minerales", "Verde fosforito", "Blanca como la leche"], ans: 0 },
+        ciclo2: { q: "¿Por qué científicos de todo el mundo y de la NASA visitan la cuenca minera de Riotinto?", opts: ["Sus condiciones extremas ayudan a investigar cómo sería la vida en Marte", "Porque hay dinosaurios vivos", "Porque es el lugar más frío del planeta"], ans: 0 },
+        ciclo3: { q: "¿Qué tipo de microorganismos estudian los geólogos y astrobiólogos en el río Tinto?", opts: ["Extremófilos capaces de vivir en aguas muy ácidas y ricas en hierro", "Peces tropicales de arrecife", "Algas de agua dulce neutra"], ans: 0 }
+      }
+    },
+    {
+      id: "guarda", world: "w2", name: "Biólogo de Doñana", objectName: "Prismáticos", icon: "binoculars",
+      curiosity: "El Parque Nacional de Doñana es hogar del lince ibérico y parada vital para miles de aves migratorias.",
+      questions: {
+        infantil: { q: "¿Qué usa el biólogo de Doñana para ver animales desde lejos sin molestarlos?", opts: ["Prismáticos", "Vasija", "Queso"], ans: 0 },
+        ciclo1: { q: "En Doñana vive un felino muy especial que protege el guarda forestal. ¿Cuál es?", opts: ["El lince ibérico", "El pingüino", "El canguro"], ans: 0 },
+        ciclo2: { q: "¿Por qué el Parque Nacional de Doñana es tan importante para las aves de Europa y África?", opts: ["Es un humedal clave donde descansan y crían durante sus migraciones", "Porque tiene rascacielos muy altos", "Porque nunca llueve en Andalucía"], ans: 0 },
+        ciclo3: { q: "¿Qué herramienta tecnológica usan hoy los biólogos en Doñana para seguir la salud de los linces?", opts: ["Cámaras de fototrampeo y collares GPS no invasivos", "Redes de pesca", "Altavoces gigantes"], ans: 0 }
+      }
+    },
+
+    // MUNDO 3: ANDALUCÍA
+    {
+      id: "olivicultora", world: "w3", name: "Olivicultora de Jaén", objectName: "Rama de Olivo", icon: "olive",
+      curiosity: "Andalucía produce el mejor aceite de oliva virgen extra del mundo, llamado 'oro líquido'.",
+      questions: {
+        infantil: { q: "¿De qué fruto verde que cuida la olivicultora sale el aceite de oliva?", opts: ["Rama de Olivo", "Avión", "Ancla"], ans: 0 },
+        ciclo1: { q: "La olivicultora recoge aceitunas en Jaén. ¿Qué alimento sano se hace con ellas?", opts: ["Aceite de oliva", "Zumo de naranja", "Yogur"], ans: 0 },
+        ciclo2: { q: "¿Cómo se llama el lugar tradicional donde se prensan las aceitunas para obtener aceite?", opts: ["Almazara", "Astillero", "Observatorio"], ans: 0 },
+        ciclo3: { q: "¿Qué distingue al aceite de oliva virgen extra (AOVE) de otros aceites refinados?", opts: ["Se obtiene solo por procedimientos mecánicos en frío conservando sus propiedades", "Lleva colorantes artificiales", "Se mezcla con agua de mar"], ans: 0 }
+      }
+    },
+    {
+      id: "lutier", world: "w3", name: "Lutier de Guitarras", objectName: "Guitarra Artesanal", icon: "guitar",
+      curiosity: "Un lutier combina carpintería fina y acústica para que cada guitarra flamenca tenga un sonido único.",
+      questions: {
+        infantil: { q: "¿Qué instrumento musical de madera construye el lutier con mucho cuidado?", opts: ["Guitarra Artesanal", "Faro", "Fresa"], ans: 0 },
+        ciclo1: { q: "El lutier trabaja con maderas especiales en Sevilla y Cádiz. ¿Qué fabrica?", opts: ["Guitarras musicales", "Barcos de metal", "Zapatos"], ans: 0 },
+        ciclo2: { q: "¿Qué ciencia física aplica el lutier al diseñar la caja de resonancia de una guitarra?", opts: ["La acústica y vibración del sonido", "La astronomía", "La vulcanología"], ans: 0 },
+        ciclo3: { q: "¿Por qué la madera para una guitarra artesanal debe secarse durante años?", opts: ["Para estabilizarse, evitar grietas y mejorar la resonancia acústica", "Para que pese más", "Para cambiarla de color a azul"], ans: 0 }
+      }
+    },
+    {
+      id: "arquitecta", world: "w3", name: "Arquitecta Nazarí", objectName: "Arco de Herradura", icon: "arch",
+      curiosity: "La Alhambra de Granada es una joya de geometría, agua y luz que estudian arquitectas de todo el mundo.",
+      questions: {
+        infantil: { q: "¿Qué parte bonita de los palacios antiguos diseña y cuida la arquitecta?", opts: ["Arco de Herradura", "Miel", "Queso"], ans: 0 },
+        ciclo1: { q: "La arquitecta restaura monumentos en Granada. ¿Qué famoso palacio está allí?", opts: ["La Alhambra", "La Torre Eiffel", "Las Pirámides"], ans: 0 },
+        ciclo2: { q: "¿Qué rama de las matemáticas es fundamental en los mosaicos y azulejos nazaríes?", opts: ["La geometría y las simetrías", "Solo las restas", "Ninguna"], ans: 0 },
+        ciclo3: { q: "¿Cómo conseguía la arquitectura andalusí refrescar los patios sin aire acondicionado?", opts: ["Combinando sombra, ventilación cruzada y canales de agua", "Usando bloques de hielo industrial", "Cerrando todas las ventanas"], ans: 0 }
+      }
+    },
+    {
+      id: "aeroespacial", world: "w3", name: "Ingeniera Aeroespacial", objectName: "Avión de Ensayo", icon: "plane",
+      curiosity: "En Sevilla y Cádiz se fabrican y ensamblan piezas de grandes aviones europeos y barcos avanzados.",
+      questions: {
+        infantil: { q: "¿Qué máquina voladora ayuda a diseñar la ingeniera aeroespacial?", opts: ["Avión de Ensayo", "Vasija", "Aceituna"], ans: 0 },
+        ciclo1: { q: "La ingeniera aeroespacial trabaja en Andalucía diseñando máquinas que vuelan. ¿Cuáles?", opts: ["Aviones y satélites", "Bicicletas", "Submarinos"], ans: 0 },
+        ciclo2: { q: "¿Qué fuerza permite que las alas de un avión diseñado por la ingeniera lo mantengan en el aire?", opts: ["La sustentación aerodinámica", "El magnetismo", "La marea alta"], ans: 0 },
+        ciclo3: { q: "¿Qué reto ambiental afronta hoy la ingeniería aeroespacial andaluza?", opts: ["Desarrollar combustibles sostenibles y materiales más ligeros", "Hacer aviones más pesados", "Usar carbón en los motores"], ans: 0 }
+      }
+    },
+
+    // MUNDO 4: RESTO DE ESPAÑA
+    {
+      id: "pastora", world: "w4", name: "Pastora y Quesera", objectName: "Queso Artesano", icon: "cheese",
+      curiosity: "El pastoreo tradicional ayuda a limpiar el monte de maleza seca y previene incendios forestales.",
+      questions: {
+        infantil: { q: "¿Qué alimento rico se hace con la leche de las ovejas que cuida la pastora?", opts: ["Queso Artesano", "Brújula", "Grúa"], ans: 0 },
+        ciclo1: { q: "La pastora lleva su rebaño por la montaña. ¿Qué producto elabora en la quesería?", opts: ["Queso artesano", "Aceite", "Sal"], ans: 0 },
+        ciclo2: { q: "¿Cómo ayuda el ganado de la pastora a proteger los bosques en verano?", opts: ["Al comer hierba seca reduce el riesgo de incendios forestales", "Plantando semáforos", "Llamando a la lluvia"], ans: 0 },
+        ciclo3: { q: "¿Qué significa la trashumancia en la ganadería tradicional española?", opts: ["El desplazamiento estacional del ganado buscando pastos frescos", "Guardar los quesos bajo tierra", "Vender leche solo en invierno"], ans: 0 }
+      }
+    },
+    {
+      id: "farero", world: "w4", name: "Farero del Cantábrico", objectName: "Faro Costero", icon: "lighthouse",
+      curiosity: "Cada faro de la costa española tiene un ritmo de destellos único para que los barcos sepan dónde están.",
+      questions: {
+        infantil: { q: "¿Qué torre con luz brillante guía a los barcos por la noche?", opts: ["Faro Costero", "Fresa", "Guitarra"], ans: 0 },
+        ciclo1: { q: "El farero cuida la gran lámpara de la costa. ¿A quién ayuda su luz?", opts: ["A los barcos en la noche", "A los trenes subterráneos", "A los topos"], ans: 0 },
+        ciclo2: { q: "¿Cómo distinguen los navegantes un faro de otro en plena noche?", opts: ["Por el ritmo y patrón único de sus destellos de luz", "Por el olor del mar", "Por el tamaño de las olas"], ans: 0 },
+        ciclo3: { q: "Hoy muchos faros están automatizados con energía solar, pero ¿qué labor técnica sigue siendo esencial?", opts: ["El mantenimiento de señales marítimas, sensores y sistemas de seguridad", "Encender velas cada hora", "Pintar el agua de azul"], ans: 0 }
+      }
+    },
+    {
+      id: "renovable", world: "w4", name: "Ingeniero de Renovables", objectName: "Aerogenerador", icon: "windmill",
+      curiosity: "España es líder en energía eólica y solar, aprovechando el viento y el sol para generar electricidad limpia.",
+      questions: {
+        infantil: { q: "¿Qué molino moderno gigante gira con el viento para darnos luz?", opts: ["Aerogenerador", "Vasija", "Miel"], ans: 0 },
+        ciclo1: { q: "El ingeniero de energías limpias usa el sol y el viento. ¿Qué produce?", opts: ["Electricidad limpia", "Humo negro", "Plástico"], ans: 0 },
+        ciclo2: { q: "¿Por qué llamamos 'renovables' a la energía solar y a la eólica?", opts: ["Porque el sol y el viento no se agotan al usarlos", "Porque vienen en pilas pequeñas", "Porque solo funcionan de noche"], ans: 0 },
+        ciclo3: { q: "¿Qué desafío técnico resuelven los ingenieros de energías renovables para garantizar suministro continuo?", opts: ["El almacenamiento de energía en baterías y redes eléctricas inteligentes", "Apagar el viento por la noche", "Quitar los paneles solares en verano"], ans: 0 }
+      }
+    },
+    {
+      id: "cientifica", world: "w4", name: "Investigadora Científica", objectName: "Microscopio", icon: "microscope",
+      curiosity: "En laboratorios y hospitales de toda España, científicas y enfermeros trabajan juntos para cuidar la salud.",
+      questions: {
+        infantil: { q: "¿Qué aparato usa la científica para ver cosas súper pequeñitas?", opts: ["Microscopio", "Ancla", "Queso"], ans: 0 },
+        ciclo1: { q: "La investigadora trabaja en el laboratorio. ¿Qué le ayuda a ver células diminutas?", opts: ["El microscopio", "Un martillo", "Una escoba"], ans: 0 },
+        ciclo2: { q: "¿Cuál es el primer paso del método científico que sigue nuestra investigadora?", opts: ["Observar un fenómeno y hacerse una pregunta", "Adivinar sin comprobar nada", "Copiar una respuesta al azar"], ans: 0 },
+        ciclo3: { q: "¿Por qué es fundamental la cooperación entre investigación científica y sanidad pública?", opts: ["Permite crear vacunas, diagnósticos precisos y tratamientos basados en evidencia", "Porque así no hacen falta médicos", "Solo sirve para hacer libros largos"], ans: 0 }
+      }
+    }
+  ],
+  paperChallenges: {
+    inf3: [
+      { title: "Taller de Dibujo (3 años)", prompt: "Dibuja en tu papel una fresa roja o un barco grande y levántalo para que lo vea la clase.", type: "check" },
+      { title: "Contamos hasta 3", prompt: "Dibuja 3 peces en el mar del marinero y cuéntalos en voz alta con tu clase.", type: "check" }
+    ],
+    inf4: [
+      { title: "Taller de Herramientas (4 años)", prompt: "Dibuja en tu papel la herramienta que usa tu profesión favorita y levántalo para que lo vea toda la clase.", type: "check" },
+      { title: "Contamos hasta 5", prompt: "Si el apicultor tiene 3 tarros de miel y pone 2 más en la mesa, ¿cuántos tarros hay en total?", type: "numeric", answer: 5 }
+    ],
+    inf5: [
+      { title: "Mímica y Palabra (5 años)", prompt: "Imita con gestos cómo trabaja un marinero o una cocinera y escribe su primera letra en tu papel.", type: "check" },
+      { title: "Suma en la cesta (5 años)", prompt: "La agricultora recoge 5 fresas y luego 3 fresas más. ¿Cuántas fresas tiene en su cesta?", type: "numeric", answer: 8 }
+    ],
+    p1: [
+      { title: "Suma en el Puerto (1º Primaria)", prompt: "Un barco lleva 6 cajas grandes y cargan 5 cajas más en el puerto de Huelva. ¿Cuántas cajas lleva en total?", type: "numeric", answer: 11 },
+      { title: "Cuaderno de Oficios (1º)", prompt: "Dibuja en tu cuaderno una fruta roja de Huelva y escribe una frase corta sobre quien la cultiva.", type: "check" }
+    ],
+    p2: [
+      { title: "Cálculo en la Sierra (2º Primaria)", prompt: "El apicultor de Aracena tiene 4 cajas y en cada caja caben 5 tarros de miel. ¿Cuántos tarros tiene en total?", type: "numeric", answer: 20 },
+      { title: "Resta en el Taller (2º Primaria)", prompt: "La artesana hizo 32 vasijas de barro y vendió 14 en la feria. ¿Cuántas vasijas le quedan?", type: "numeric", answer: 18 }
+    ],
+    p3: [
+      { title: "Multiplicación en Moguer (3º Primaria)", prompt: "Calcula en tu cuaderno: una cuadrilla recoge 6 cajas de fresas y cada caja pesa 4 kilos exactos. ¿Cuántos kilos son en total?", type: "numeric", answer: 24 },
+      { title: "Reparto en el Puerto (3º Primaria)", prompt: "En la lonja de Isla Cristina reparten 36 cajas de pescado en partes iguales entre 4 furgonetas. ¿Cuántas cajas lleva cada una?", type: "numeric", answer: 9 },
+      { title: "Mapa de Ruta (3º Primaria)", prompt: "Dibuja en tu cuaderno un mapa sencillo de Huelva con 3 puntos: el Puerto, Doñana y la Sierra de Aracena.", type: "check" }
+    ],
+    p4: [
+      { title: "Decimales en Frutos Rojos (4º Primaria)", prompt: "Calcula en tu cuaderno: ¿cuántos kilos de fresas recoge la cuadrilla si llenan 4 cajas de 3,5 kg cada una?", type: "numeric", answer: 14 },
+      { title: "Operación combinada (4º Primaria)", prompt: "Un barco descarga 125 cajas por la mañana y 85 por la tarde. Si reparten todo en 5 camiones iguales, ¿cuántas cajas lleva cada camión?", type: "numeric", answer: 42 },
+      { title: "Perímetro en Doñana (4º Primaria)", prompt: "Un observatorio rectangular de aves en Doñana mide 12 m de largo y 8 m de ancho. ¿Cuántos metros de valla de madera rodean su perímetro?", type: "numeric", answer: 40 }
+    ],
+    p5: [
+      { title: "División en la Almazara (5º Primaria)", prompt: "En una almazara de Jaén producen 360 litros de aceite y los envasan en garrafas de 15 litros. ¿Cuántas garrafas completas llenan?", type: "numeric", answer: 24 },
+      { title: "Fracción de la Cosecha (5º Primaria)", prompt: "Una cooperativa recogió 120 kg de arándanos y destinó 1/4 de la cosecha a comedores escolares. ¿Cuántos kilos fueron para los colegios?", type: "numeric", answer: 30 }
+    ],
+    p6: [
+      { title: "Porcentajes Renovables (6º Primaria)", prompt: "Un parque eólico produce 800 MWh en un día y el 25% abastece a colegios y hospitales de la provincia. ¿Cuántos MWh son?", type: "numeric", answer: 200 },
+      { title: "Proporcionalidad en el Puerto (6º Primaria)", prompt: "Si 3 grúas del Puerto de Huelva cargan 45 contenedores en una hora, ¿cuántos contenedores cargarán 5 grúas al mismo ritmo en una hora?", type: "numeric", answer: 75 },
+      { title: "Profesión del Futuro (6º Primaria)", prompt: "Escribe en tu cuaderno 3 líneas diseñando una profesión sostenible para proteger Doñana en el año 2040 y compártela con la clase.", type: "check" }
+    ]
+  },
+  curriculumCCAA: {
+    andalucia: {
+      name: "Andalucía (Decreto 100/2023 y 101/2023)",
+      infantil: ["EI.DE.1.2 - Identificar oficios y servicios del entorno cercano en clave de igualdad.", "EI.CR.2.1 - Expresar ideas y emociones mediante lenguaje oral, gestual y plástico."],
+      primaria: ["CMN.1.2 / CMN.2.2 - Reconocer actividades económicas y patrimonio natural y cultural de Andalucía.", "CMN.3.5 - Valorar el consumo responsable, la sostenibilidad y la igualdad de oportunidades en el mundo laboral."]
+    },
+    madrid: {
+      name: "Comunidad de Madrid (Decreto 61/2022)",
+      infantil: ["INF.ENT.2.1 - Explorar elementos y profesiones del entorno social próximo sin estereotipos."],
+      primaria: ["CM.2.3 - Identificar sectores económicos, herramientas y profesiones del entorno.", "CM.5.4 - Analizar el impacto de la actividad humana en el medio natural."]
+    },
+    cataluna: {
+      name: "Cataluña (Decret 175/2022)",
+      infantil: ["EI.CA.1.3 - Conèixer i valorar els oficis i serveis comunitaris des de la coeducació."],
+      primaria: ["CM.CE3 - Interpretar el medi social i econòmic valorant la sostenibilitat i la diversitat."]
+    },
+    valencia: {
+      name: "Comunitat Valenciana (Decret 106/2022)",
+      infantil: ["EI.CE2 - Descobrir l'entorn social i laboral promovent la igualtat de gènere."],
+      primaria: ["CM.CE5 - Analitzar les activitats productives i el patrimoni cultural i natural."]
+    },
+    estatal: {
+      name: "LOMLOE Estatal (RD 95/2022 y RD 157/2022)",
+      infantil: ["EI.A2.CE2 - Desarrollar actitudes de respeto, igualdad y conocimiento del entorno social."],
+      primaria: ["CMN.CE5 - Identificar las características de los diferentes sectores económicos y profesiones.", "CMN.CE6 - Participar de forma eficaz y constructiva en la vida social y sostenible."]
+    }
+  }
+};
+
+let GAME_DATA = JSON.parse(JSON.stringify(DEFAULT_GAME_DATA));
+
+/* ==========================================================================
+   3. UTILS & STORAGE MANAGER
+   ========================================================================== */
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+const Storage = {
+  KEY_STATE: "oficios_sur_state_v1",
+  KEY_RECORDS: "oficios_sur_records_v1",
+  KEY_ONLINE: "oficios_sur_online_v1",
+  KEY_CUSTOM: "oficios_sur_custom_json_v1",
+  KEY_ROSTER: "oficios_sur_roster_v1",
+
+  loadRoster() {
+    try {
+      const raw = localStorage.getItem(this.KEY_ROSTER);
+      return raw ? JSON.parse(raw) : {
+        activeClass: "Mi Clase",
+        mode: "aleatorio",
+        autoAdvance: true,
+        classes: { "Mi Clase": [] }
+      };
+    } catch {
+      return { activeClass: "Mi Clase", mode: "aleatorio", autoAdvance: true, classes: { "Mi Clase": [] } };
+    }
+  },
+  saveRoster(data) {
+    try { localStorage.setItem(this.KEY_ROSTER, JSON.stringify(data)); } catch {}
+  },
+
+  loadState() {
+    try {
+      const raw = localStorage.getItem(this.KEY_STATE);
+      return raw ? JSON.parse(raw) : { unlockedCromos: [], completedWorlds: [], best3D: 0, paperDone: 0 };
+    } catch { return { unlockedCromos: [], completedWorlds: [], best3D: 0, paperDone: 0 }; }
+  },
+  saveState(st) {
+    try { localStorage.setItem(this.KEY_STATE, JSON.stringify(st)); } catch {}
+  },
+  loadRecords() {
+    try { return JSON.parse(localStorage.getItem(this.KEY_RECORDS) || "[]"); } catch { return []; }
+  },
+  addRecord(rec) {
+    const list = this.loadRecords();
+    list.unshift(rec);
+    try { localStorage.setItem(this.KEY_RECORDS, JSON.stringify(list.slice(0, 120))); } catch {}
+  },
+  clearRecords() {
+    localStorage.removeItem(this.KEY_RECORDS);
+  },
+  loadOnlineRanking(room) {
+    try {
+      const all = JSON.parse(localStorage.getItem(this.KEY_ONLINE) || "{}");
+      return (all[room] || []).sort((a, b) => b.score - a.score);
+    } catch { return []; }
+  },
+  addOnlineScore(room, entry) {
+    try {
+      const all = JSON.parse(localStorage.getItem(this.KEY_ONLINE) || "{}");
+      if (!all[room]) all[room] = [];
+      all[room].push(entry);
+      all[room] = all[room].sort((a, b) => b.score - a.score).slice(0, 20);
+      localStorage.setItem(this.KEY_ONLINE, JSON.stringify(all));
+    } catch {}
+  },
+  loadCustomJson() {
+    try {
+      const raw = localStorage.getItem(this.KEY_CUSTOM);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed.professions) GAME_DATA.professions = [...DEFAULT_GAME_DATA.professions, ...parsed.professions];
+        if (parsed.paperChallenges) {
+          Object.keys(parsed.paperChallenges).forEach(k => {
+            if (GAME_DATA.paperChallenges[k]) {
+              GAME_DATA.paperChallenges[k] = [...DEFAULT_GAME_DATA.paperChallenges[k], ...parsed.paperChallenges[k]];
+            }
+          });
+        }
+      }
+    } catch {}
+  }
+};
+
+/* ==========================================================================
+   4. RETRO 16-BIT AUDIO ENGINE (WEB AUDIO API + CUSTOM MP3)
+   ========================================================================== */
+const AudioEngine = {
+  ctx: null,
+  musicPlaying: false,
+  musicVol: 0.35,
+  sfxVol: 0.6,
+  timerId: null,
+  step: 0,
+  customAudioEl: null,
+
+  init() {
+    if (!this.ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) this.ctx = new AC();
+    }
+    if (this.ctx && this.ctx.state === "suspended") this.ctx.resume();
+  },
+
+  setMusicVol(v) {
+    this.musicVol = parseFloat(v);
+    if (this.customAudioEl) this.customAudioEl.volume = this.musicVol;
+  },
+
+  setSfxVol(v) {
+    this.sfxVol = parseFloat(v);
+  },
+
+  playTone(freq, dur, type = "triangle", vol = 0.25, delay = 0) {
+    this.init();
+    if (!this.ctx || vol <= 0) return;
+    const now = this.ctx.currentTime + delay;
+    const osc = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(vol, now + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+    osc.connect(gain);
+    gain.connect(this.ctx.destination);
+    osc.start(now);
+    osc.stop(now + dur + 0.02);
+  },
+
+  sfxCorrect() {
+    const v = this.sfxVol * 0.32;
+    this.playTone(523.25, 0.12, "triangle", v, 0);
+    this.playTone(659.25, 0.12, "triangle", v, 0.09);
+    this.playTone(783.99, 0.22, "triangle", v, 0.18);
+  },
+
+  sfxWrong() {
+    const v = this.sfxVol * 0.25;
+    this.playTone(260, 0.16, "sine", v, 0);
+    this.playTone(220, 0.24, "sine", v, 0.14);
+  },
+
+  sfxJump() {
+    const v = this.sfxVol * 0.28;
+    this.playTone(300, 0.08, "square", v * 0.5, 0);
+    this.playTone(520, 0.14, "triangle", v, 0.05);
+  },
+
+  sfxCoin() {
+    const v = this.sfxVol * 0.3;
+    this.playTone(880, 0.08, "triangle", v, 0);
+    this.playTone(1174.66, 0.18, "triangle", v, 0.07);
+  },
+
+  sfxFanfare() {
+    const v = this.sfxVol * 0.34;
+    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+      this.playTone(f, i === 3 ? 0.45 : 0.14, "triangle", v, i * 0.11);
+    });
+  },
+
+  toggleMusic() {
+    this.init();
+    const btn = document.getElementById("btnToggleMusic");
+    if (this.musicPlaying) {
+      this.stopMusic();
+      if (btn) btn.textContent = "🎵 Activar Música";
+    } else {
+      this.startMusic();
+      if (btn) btn.textContent = "🔇 Silenciar Música";
+    }
+  },
+
+  startMusic() {
+    this.musicPlaying = true;
+    if (this.customAudioEl) {
+      this.customAudioEl.volume = this.musicVol;
+      this.customAudioEl.play().catch(() => {});
+      return;
+    }
+    // Warm cheerful 16-bit Andalusian-inspired adventure loop
+    const melody = [392, 440, 493.88, 523.25, 587.33, 523.25, 493.88, 440, 392, 329.63, 392, 440, 493.88, 440, 392, 0];
+    const bass = [196, 0, 196, 0, 220, 0, 246.94, 0, 196, 0, 164.81, 0, 146.83, 0, 196, 0];
+    clearInterval(this.timerId);
+    this.timerId = setInterval(() => {
+      if (!this.musicPlaying) return;
+      const m = melody[this.step % melody.length];
+      const b = bass[this.step % bass.length];
+      if (m > 0) this.playTone(m, 0.24, "triangle", this.musicVol * 0.22);
+      if (b > 0) this.playTone(b, 0.26, "sine", this.musicVol * 0.18);
+      this.step++;
+    }, 270);
+  },
+
+  stopMusic() {
+    this.musicPlaying = false;
+    clearInterval(this.timerId);
+    if (this.customAudioEl) this.customAudioEl.pause();
+  },
+
+  loadCustomAudio(input) {
+    const file = input.files && input.files[0];
+    if (!file) return;
+    const url = URL.createObjectURL(file);
+    if (this.customAudioEl) this.customAudioEl.pause();
+    this.customAudioEl = new Audio(url);
+    this.customAudioEl.loop = true;
+    this.customAudioEl.volume = this.musicVol;
+    clearInterval(this.timerId);
+    this.musicPlaying = true;
+    this.customAudioEl.play().catch(() => {});
+    const btn = document.getElementById("btnToggleMusic");
+    if (btn) btn.textContent = "🔇 Silenciar Música";
+  }
+};
+
+/* ==========================================================================
+   5. SPANISH VOICE ENGINE (WEB SPEECH API)
+   ========================================================================== */
+const SpeechEngine = {
+  enabled: true,
+  volume: 0.9,
+
+  setEnabled(val) {
+    this.enabled = val;
+    if (!val && window.speechSynthesis) window.speechSynthesis.cancel();
+  },
+  setVolume(val) {
+    this.volume = parseFloat(val);
+  },
+  speak(text) {
+    if (!this.enabled || !window.speechSynthesis || !text) return;
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "es-ES";
+      u.rate = 0.95;
+      u.volume = this.volume;
+      window.speechSynthesis.speak(u);
+    } catch {}
+  }
+};
+
+/* ==========================================================================
+   6. 3D BONUS RUNNER ENGINE (CRASH BANDICOOT STYLE IN CANVAS 2D)
+   ========================================================================== */
+const Runner3D = {
+  canvas: null,
+  ctx: null,
+  running: false,
+  rafId: null,
+  theme: "muelle",
+  lane: 1, // 0 left, 1 center, 2 right
+  targetLaneX: 0,
+  playerX: 0,
+  jumpY: 0,
+  jumpVel: 0,
+  score: 0,
+  lives: 3,
+  timeLeft: 45,
+  distance: 0,
+  goalDistance: 2400,
+  speed: 22,
+  entities: [],
+  spawnTimer: 0,
+  lastTs: 0,
+  touchStartX: 0,
+  touchStartY: 0,
+
+  THEMES: {
+    muelle: { skyTop: "#C7DCE6", skyBot: "#F3EDE0", ground: "#D8C8A8", road: "#8D7B68", stripe: "#F3EDE0", accent: "#2C5E7A", label: "Muelle de Huelva" },
+    donana: { skyTop: "#D9E4D7", skyBot: "#F3EDE0", ground: "#C8B88A", road: "#A3855C", stripe: "#FAF6EC", accent: "#2E5A3E", label: "Sendero de Doñana" },
+    sierra: { skyTop: "#E8CFC0", skyBot: "#F3EDE0", ground: "#B56A4D", road: "#735847", stripe: "#D49B2A", accent: "#B54D32", label: "Sierra y Riotinto" }
+  },
+
+  init() {
+    this.canvas = document.getElementById("runnerCanvas");
+    this.ctx = this.canvas.getContext("2d");
+    this.bindInputs();
+    this.drawIdle();
+  },
+
+  setTheme(t) {
+    this.theme = t;
+    if (!this.running) this.drawIdle();
+  },
+
+  bindInputs() {
+    window.addEventListener("keydown", (e) => {
+      if (!this.running) return;
+      if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") this.moveLeft();
+      if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") this.moveRight();
+      if (e.key === "ArrowUp" || e.key === "w" || e.key === "W" || e.key === " ") {
+        e.preventDefault();
+        this.jump();
+      }
+    });
+
+    this.canvas.addEventListener("pointerdown", (e) => {
+      this.touchStartX = e.clientX;
+      this.touchStartY = e.clientY;
+    });
+    this.canvas.addEventListener("pointerup", (e) => {
+      if (!this.running) return;
+      const dx = e.clientX - this.touchStartX;
+      const dy = e.clientY - this.touchStartY;
+      if (Math.abs(dx) > 28 && Math.abs(dx) > Math.abs(dy)) {
+        if (dx < 0) this.moveLeft(); else this.moveRight();
+      } else if (dy < -24) {
+        this.jump();
+      }
+    });
+  },
+
+  moveLeft() { if (this.lane > 0) this.lane--; },
+  moveRight() { if (this.lane < 2) this.lane++; },
+  jump() {
+    if (this.jumpY === 0) {
+      this.jumpVel = 15.5;
+      AudioEngine.sfxJump();
+    }
+  },
+
+  start() {
+    this.running = true;
+    this.lane = 1;
+    this.playerX = 0;
+    this.jumpY = 0;
+    this.jumpVel = 0;
+    this.score = 0;
+    this.lives = 3;
+    this.timeLeft = 45;
+    this.distance = 0;
+    this.entities = [];
+    this.spawnTimer = 0;
+    this.lastTs = performance.now();
+    document.getElementById("btnRunnerStart").textContent = "🔄 Reiniciar";
+    cancelAnimationFrame(this.rafId);
+    this.rafId = requestAnimationFrame((ts) => this.loop(ts));
+  },
+
+  stop() {
+    this.running = false;
+    cancelAnimationFrame(this.rafId);
+  },
+
+  loop(ts) {
+    if (!this.running) return;
+    const dt = Math.min(0.05, (ts - this.lastTs) / 1000);
+    this.lastTs = ts;
+
+    this.update(dt);
+    this.render();
+
+    if (this.running) {
+      this.rafId = requestAnimationFrame((t) => this.loop(t));
+    }
+  },
+
+  update(dt) {
+    this.timeLeft -= dt;
+    this.distance += this.speed * dt * 10;
+
+    // Smooth lane interpolation
+    const laneTarget = (this.lane - 1) * 1.0;
+    this.playerX += (laneTarget - this.playerX) * Math.min(1, dt * 14);
+
+    // Jump physics
+    if (this.jumpY > 0 || this.jumpVel > 0) {
+      this.jumpY += this.jumpVel;
+      this.jumpVel -= 42 * dt;
+      if (this.jumpY <= 0) {
+        this.jumpY = 0;
+        this.jumpVel = 0;
+      }
+    }
+
+    // Spawn crates (obstacles) and profession objects (collectibles)
+    this.spawnTimer -= dt;
+    if (this.spawnTimer <= 0) {
+      this.spawnTimer = 0.65 + Math.random() * 0.45;
+      const lane = Math.floor(Math.random() * 3);
+      const isCoin = Math.random() < 0.55;
+      this.entities.push({
+        lane,
+        z: 1.0, // 1.0 = horizon, 0.0 = player
+        type: isCoin ? "item" : "crate",
+        hit: false
+      });
+    }
+
+    // Move entities toward player
+    for (let i = this.entities.length - 1; i >= 0; i--) {
+      const ent = this.entities[i];
+      ent.z -= dt * 0.62;
+
+      // Collision check near player (z around 0.06 - 0.14)
+      if (!ent.hit && ent.z < 0.13 && ent.z > 0.02) {
+        const sameLane = Math.abs((ent.lane - 1) - this.playerX) < 0.42;
+        if (sameLane) {
+          if (ent.type === "item") {
+            ent.hit = true;
+            this.score += 50;
+            AudioEngine.sfxCoin();
+          } else if (this.jumpY < 38) {
+            ent.hit = true;
+            this.lives--;
+            AudioEngine.sfxWrong();
+            if (this.lives <= 0) {
+              this.finish(false);
+              return;
+            }
+          }
+        }
+      }
+      if (ent.z < -0.1) this.entities.splice(i, 1);
+    }
+
+    if (this.distance >= this.goalDistance) {
+      this.score += Math.round(this.timeLeft * 10);
+      this.finish(true);
+    } else if (this.timeLeft <= 0) {
+      this.finish(false);
+    }
+  },
+
+  finish(won) {
+    this.running = false;
+    if (won) AudioEngine.sfxFanfare();
+    App.onRunner3DFinish(this.score, won);
+    this.render(won ? "¡META ALCANZADA! +" + this.score + " pts" : "FIN DE CARRERA · " + this.score + " pts");
+  },
+
+  project(laneOffset, z) {
+    const w = this.canvas.width;
+    const h = this.canvas.height;
+    const horizonY = h * 0.36;
+    const roadBottomY = h * 0.96;
+    const p = 1 - z; // 0 at horizon, 1 at player
+    const perspective = Math.pow(Math.max(0.01, p), 1.65);
+    const y = horizonY + (roadBottomY - horizonY) * perspective;
+    const roadHalfW = 42 + (w * 0.38) * perspective;
+    const x = w / 2 + laneOffset * (roadHalfW * 0.62);
+    const scale = 0.18 + 0.92 * perspective;
+    return { x, y, scale, roadHalfW };
+  },
+
+  drawIdle() {
+    this.render("Pulsa ▶ Jugar para correr por " + this.THEMES[this.theme].label);
+  },
+
+  render(overlayMsg = "") {
+    const ctx = this.ctx;
+    const w = this.canvas.width;
+    const h = this.canvas.height;
+    const t = this.THEMES[this.theme];
+    const horizonY = h * 0.36;
+
+    // Sky
+    const grad = ctx.createLinearGradient(0, 0, 0, horizonY);
+    grad.addColorStop(0, t.skyTop);
+    grad.addColorStop(1, t.skyBot);
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, horizonY);
+
+    // Retro Sun
+    ctx.fillStyle = "#D49B2A";
+    ctx.beginPath();
+    ctx.arc(w * 0.78, horizonY * 0.45, 34, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = "#2B2118";
+    ctx.stroke();
+
+    // Horizon silhouettes (hills/pines)
+    ctx.fillStyle = t.accent;
+    ctx.beginPath();
+    ctx.moveTo(0, horizonY);
+    ctx.lineTo(140, horizonY - 36);
+    ctx.lineTo(290, horizonY - 12);
+    ctx.lineTo(480, horizonY - 42);
+    ctx.lineTo(660, horizonY - 18);
+    ctx.lineTo(w, horizonY - 30);
+    ctx.lineTo(w, horizonY);
+    ctx.closePath();
+    ctx.fill();
+
+    // Ground
+    ctx.fillStyle = t.ground;
+    ctx.fillRect(0, horizonY, w, h - horizonY);
+
+    // 3D Road Trapezoid
+    ctx.fillStyle = t.road;
+    ctx.beginPath();
+    ctx.moveTo(w / 2 - 42, horizonY);
+    ctx.lineTo(w / 2 + 42, horizonY);
+    ctx.lineTo(w / 2 + w * 0.42, h);
+    ctx.lineTo(w / 2 - w * 0.42, h);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = "#2B2118";
+    ctx.lineWidth = 4;
+    ctx.stroke();
+
+    // Lane dividers with scrolling effect
+    const offset = (this.distance % 80) / 80;
+    ctx.strokeStyle = t.stripe;
+    ctx.lineWidth = 3;
+    for (let i = 0; i < 8; i++) {
+      const z1 = 1 - ((i + offset) / 8);
+      const z2 = 1 - ((i + 0.45 + offset) / 8);
+      if (z1 <= 0 || z2 <= 0) continue;
+      [-0.5, 0.5].forEach(div => {
+        const p1 = this.project(div, z1);
+        const p2 = this.project(div, z2);
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y);
+        ctx.lineTo(p2.x, p2.y);
+        ctx.stroke();
+      });
+    }
+
+    // Draw entities sorted far-to-near
+    const sorted = [...this.entities].sort((a, b) => b.z - a.z);
+    sorted.forEach(ent => {
+      if (ent.hit) return;
+      const p = this.project(ent.lane - 1, ent.z);
+      const size = 56 * p.scale;
+      if (ent.type === "crate") {
+        // Wooden retro crate
+        ctx.fillStyle = "#B54D32";
+        ctx.fillRect(p.x - size / 2, p.y - size, size, size);
+        ctx.strokeStyle = "#2B2118";
+        ctx.lineWidth = Math.max(2, 3 * p.scale);
+        ctx.strokeRect(p.x - size / 2, p.y - size, size, size);
+        ctx.beginPath();
+        ctx.moveTo(p.x - size / 2, p.y - size);
+        ctx.lineTo(p.x + size / 2, p.y);
+        ctx.stroke();
+      } else {
+        // Golden collectible badge
+        ctx.fillStyle = "#D49B2A";
+        ctx.beginPath();
+        ctx.arc(p.x, p.y - size * 0.65, size * 0.38, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#2B2118";
+        ctx.lineWidth = Math.max(2, 3 * p.scale);
+        ctx.stroke();
+      }
+    });
+
+    // Draw Player (Crash-style back view explorer)
+    const pp = this.project(this.playerX, 0.08);
+    // Shadow
+    ctx.fillStyle = "rgba(43, 33, 24, 0.35)";
+    ctx.beginPath();
+    ctx.ellipse(pp.x, pp.y + 4, 28, 9, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    const py = pp.y - this.jumpY * 1.4;
+    // Backpack
+    ctx.fillStyle = "#B54D32";
+    ctx.fillRect(pp.x - 18, py - 56, 36, 34);
+    ctx.strokeStyle = "#2B2118";
+    ctx.lineWidth = 3;
+    ctx.strokeRect(pp.x - 18, py - 56, 36, 34);
+    // Head / Explorer Hat
+    ctx.fillStyle = "#D49B2A";
+    ctx.beginPath();
+    ctx.arc(pp.x, py - 70, 16, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = "#2E5A3E";
+    ctx.fillRect(pp.x - 24, py - 76, 48, 7);
+    ctx.strokeRect(pp.x - 24, py - 76, 48, 7);
+    // Legs
+    const legSwing = this.running ? Math.sin(this.distance * 0.15) * 6 : 0;
+    ctx.fillStyle = "#2C5E7A";
+    ctx.fillRect(pp.x - 14, py - 22 + legSwing, 11, 22);
+    ctx.strokeRect(pp.x - 14, py - 22 + legSwing, 11, 22);
+    ctx.fillRect(pp.x + 3, py - 22 - legSwing, 11, 22);
+    ctx.strokeRect(pp.x + 3, py - 22 - legSwing, 11, 22);
+
+    // HUD inside Canvas
+    ctx.fillStyle = "#FAF6EC";
+    ctx.fillRect(14, 14, 290, 38);
+    ctx.strokeStyle = "#2B2118";
+    ctx.lineWidth = 3;
+    ctx.strokeRect(14, 14, 290, 38);
+    ctx.fillStyle = "#2B2118";
+    ctx.font = "bold 16px 'Courier New', monospace";
+    ctx.fillText(`⭐ ${this.score}  ❤️ ${this.lives}  ⏱️ ${Math.max(0, Math.ceil(this.timeLeft))}s`, 24, 38);
+
+    // Progress bar to goal
+    const pct = Math.min(1, this.distance / this.goalDistance);
+    ctx.fillStyle = "#FAF6EC";
+    ctx.fillRect(w - 214, 14, 200, 22);
+    ctx.fillStyle = "#2E5A3E";
+    ctx.fillRect(w - 214, 14, 200 * pct, 22);
+    ctx.strokeRect(w - 214, 14, 200, 22);
+
+    if (overlayMsg) {
+      ctx.fillStyle = "rgba(43, 33, 24, 0.72)";
+      ctx.fillRect(0, h * 0.4, w, 90);
+      ctx.fillStyle = "#FAF6EC";
+      ctx.font = "bold 24px 'Courier New', monospace";
+      ctx.textAlign = "center";
+      ctx.fillText(overlayMsg, w / 2, h * 0.4 + 52);
+      ctx.textAlign = "left";
+    }
+  }
+};
+
+/* ==========================================================================
+   6B. CLASSROOM ROSTER & TURN MANAGER (TODOS EN ORDEN / ALEATORIO)
+   ========================================================================== */
+const RosterManager = {
+  data: Storage.loadRoster(),
+  pool: [],
+  doneList: [],
+  currentStudent: null,
+
+  init() {
+    this.syncClassInputs();
+    this.updateHomeCount();
+    this.renderModalUI();
+  },
+
+  getStudents() {
+    return this.data.classes[this.data.activeClass] || [];
+  },
+
+  syncClassInputs() {
+    const classInput = document.getElementById("studentClass");
+    if (classInput && this.data.activeClass && this.getStudents().length > 0) {
+      classInput.value = this.data.activeClass;
+    }
+  },
+
+  updateHomeCount() {
+    const el = document.getElementById("homeRosterCount");
+    if (el) el.textContent = this.getStudents().length;
+  },
+
+  createClass() {
+    const input = document.getElementById("rosterNewClassName");
+    const name = input.value.trim();
+    if (!name) return;
+    if (!this.data.classes[name]) this.data.classes[name] = [];
+    this.data.activeClass = name;
+    input.value = "";
+    this.resetRound(false);
+    Storage.saveRoster(this.data);
+    this.syncClassInputs();
+    this.updateHomeCount();
+    this.renderModalUI();
+  },
+
+  deleteCurrentClass() {
+    const keys = Object.keys(this.data.classes);
+    if (keys.length <= 1) {
+      this.data.classes[this.data.activeClass] = [];
+    } else {
+      delete this.data.classes[this.data.activeClass];
+      this.data.activeClass = Object.keys(this.data.classes)[0];
+    }
+    this.resetRound(false);
+    Storage.saveRoster(this.data);
+    this.syncClassInputs();
+    this.updateHomeCount();
+    this.renderModalUI();
+  },
+
+  selectClass(name) {
+    this.data.activeClass = name;
+    this.resetRound(false);
+    Storage.saveRoster(this.data);
+    this.syncClassInputs();
+    this.updateHomeCount();
+    this.renderModalUI();
+  },
+
+  saveStudentsFromUI() {
+    const raw = document.getElementById("rosterStudentsInput").value;
+    const list = raw
+      .split(/[\n,;]+/)
+      .map(s => s.trim())
+      .filter(Boolean);
+    this.data.classes[this.data.activeClass] = list;
+    this.resetRound(false);
+    Storage.saveRoster(this.data);
+    this.syncClassInputs();
+    this.updateHomeCount();
+    this.renderModalUI();
+    AudioEngine.sfxCoin();
+  },
+
+  setMode(mode) {
+    this.data.mode = mode;
+    this.resetRound(false);
+    Storage.saveRoster(this.data);
+    this.renderModalUI();
+    this.renderPlayTurnBar();
+  },
+
+  setAutoAdvance(val) {
+    this.data.autoAdvance = val;
+    Storage.saveRoster(this.data);
+  },
+
+  resetRound(render = true) {
+    const students = this.getStudents();
+    this.doneList = [];
+    this.currentStudent = null;
+    this.pool = this.data.mode === "aleatorio" ? shuffleArray(students) : [...students];
+    if (render) {
+      this.renderModalUI();
+      this.renderPlayTurnBar();
+    }
+  },
+
+  pickNextStudent(playSound = false) {
+    const students = this.getStudents();
+    if (this.data.mode === "libre" || students.length === 0) {
+      this.currentStudent = null;
+      this.renderPlayTurnBar();
+      return null;
+    }
+    if (this.pool.length === 0) {
+      // Everyone has participated! Start a fresh round automatically
+      this.doneList = [];
+      this.pool = this.data.mode === "aleatorio" ? shuffleArray(students) : [...students];
+    }
+    const next = this.pool.shift();
+    this.currentStudent = next;
+    if (!this.doneList.includes(next)) this.doneList.push(next);
+    const nameInput = document.getElementById("studentName");
+    if (nameInput) nameInput.value = next;
+    if (playSound) AudioEngine.sfxCoin();
+    this.renderModalUI();
+    this.renderPlayTurnBar();
+    return next;
+  },
+
+  renderModalUI() {
+    const sel = document.getElementById("rosterClassSelect");
+    if (!sel) return;
+    sel.innerHTML = Object.keys(this.data.classes).map(c =>
+      `<option value="${c}" ${c === this.data.activeClass ? "selected" : ""}>${c} (${this.data.classes[c].length})</option>`
+    ).join("");
+
+    document.getElementById("rosterStudentsInput").value = this.getStudents().join("\n");
+    document.getElementById("rosterModeSelect").value = this.data.mode;
+    document.getElementById("rosterAutoAdvance").checked = this.data.autoAdvance;
+
+    const students = this.getStudents();
+    const banner = document.getElementById("rosterCurrentBanner");
+    const chips = document.getElementById("rosterChipList");
+    if (students.length === 0) {
+      banner.textContent = "Aún no hay alumnos en esta clase. Escribe sus nombres arriba y pulsa Guardar.";
+      chips.innerHTML = "";
+    } else {
+      const modeLabel = this.data.mode === "aleatorio" ? "Aleatorio sin repetir" : this.data.mode === "todos" ? "Todos en orden" : "Manual";
+      banner.textContent = this.currentStudent
+        ? `🎯 Turno actual: ${this.currentStudent} (${this.doneList.length}/${students.length} han salido · ${modeLabel})`
+        : `👥 ${students.length} alumnos listos · Modo: ${modeLabel}`;
+      chips.innerHTML = students.map(s => {
+        const isCurr = s === this.currentStudent;
+        const isDone = !isCurr && this.doneList.includes(s);
+        return `<span class="student-chip ${isCurr ? "current" : isDone ? "done" : ""}">${isCurr ? "🎯 " : isDone ? "✅ " : ""}${s}</span>`;
+      }).join("");
+    }
+  },
+
+  renderPlayTurnBar() {
+    const bar = document.getElementById("rosterTurnBar");
+    if (!bar) return;
+    const students = this.getStudents();
+    if (this.data.mode === "libre" || students.length === 0 || App.session.isOnline) {
+      bar.style.display = "none";
+      return;
+    }
+    bar.style.display = "flex";
+    const modeTag = this.data.mode === "aleatorio" ? "🎲 Aleatorio" : "📋 En orden";
+    bar.innerHTML = `
+      <div>
+        <span class="selector-tag">${this.data.activeClass} · ${modeTag}</span>
+        <span style="margin-left:8px; font-size:1.08rem;">🎯 Turno de: <strong>${this.currentStudent || "Pulsa Siguiente"}</strong> (${this.doneList.length}/${students.length})</span>
+      </div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button class="btn btn-sm btn-primary" onclick="RosterManager.pickNextStudent(true)">🎲 Siguiente alumno/a</button>
+        <button class="btn btn-sm" onclick="RosterManager.resetRound(true)">🔄 Reiniciar lista</button>
+      </div>
+    `;
+  }
+};
+
+/* ==========================================================================
+   7. MAIN APPLICATION CONTROLLER
+   ========================================================================== */
+const App = {
+  selectedAge: "p3",
+  selectedMode: "individual",
+  paperChallengesEnabled: true,
+  unlockAllWorlds: false,
+  state: Storage.loadState(),
+
+  // Active play session
+  session: {
+    worldId: null,
+    queue: [],
+    index: 0,
+    score: 0,
+    correct: 0,
+    answered: 0,
+    paperDone: 0,
+    isOnline: false,
+    onlineRoom: "",
+    timerId: null,
+    timeLeft: 60,
+    hintTimer: null,
+    teams: [
+      { name: "Equipo Azul", color: "#2C5E7A", score: 0 },
+      { name: "Equipo Verde", color: "#2E5A3E", score: 0 },
+      { name: "Equipo Albero", color: "#D49B2A", score: 0 },
+      { name: "Equipo Terracota", color: "#B54D32", score: 0 }
+    ],
+    turnTeam: 0
+  },
+
+  // Duel session
+  duel: {
+    round: 0,
+    maxRounds: 6,
+    p1Score: 0,
+    p2Score: 0,
+    queue: [],
+    p1Answered: false,
+    p2Answered: false
+  },
+
+  init() {
+    Storage.loadCustomJson();
+    document.getElementById("brandIcon").innerHTML = ICONS.sun;
+    this.renderHomeSelectors();
+    this.populateCcaaSelect();
+    this.updateTopCounters();
+    RosterManager.init();
+    Runner3D.init();
+    this.checkUrlParams();
+  },
+
+  getCourseObj() {
+    return GAME_DATA.ages.find(a => a.id === this.selectedAge) || GAME_DATA.ages.find(a => a.id === "p3");
+  },
+
+  getBracket() {
+    return this.getCourseObj().bracket;
+  },
+
+  checkUrlParams() {
+    const params = new URLSearchParams(window.location.search);
+    const sala = params.get("sala");
+    const nivel = params.get("nivel");
+    const legacyMap = { infantil: "inf5", ciclo1: "p1", ciclo2: "p3", ciclo3: "p5" };
+    const mapped = legacyMap[nivel] || nivel;
+    if (mapped && GAME_DATA.ages.some(a => a.id === mapped)) {
+      this.selectedAge = mapped;
+      this.renderHomeSelectors();
+    }
+    if (sala) {
+      document.getElementById("onlineRoomCode").value = sala.toUpperCase();
+      document.getElementById("onlineAgeSelect").value = this.selectedAge;
+      this.openOnlineModal();
+    }
+  },
+
+  showScreen(id) {
+    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+    if (id !== "screen-runner") Runner3D.stop();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  },
+
+  goHome() {
+    clearInterval(this.session.timerId);
+    clearTimeout(this.session.hintTimer);
+    this.showScreen("screen-home");
+  },
+
+  renderHomeSelectors() {
+    const ageGrid = document.getElementById("ageSelectorGrid");
+    const cycles = ["Educación Infantil", "1º Ciclo de Primaria", "2º Ciclo de Primaria", "3º Ciclo de Primaria"];
+    ageGrid.innerHTML = cycles.map(cycleName => {
+      const items = GAME_DATA.ages.filter(a => a.cycle === cycleName);
+      return `
+        <div class="course-cycle-group">
+          <div class="course-cycle-title">▸ ${cycleName}</div>
+          <div class="course-grid">
+            ${items.map(a => `
+              <div class="selector-card ${this.selectedAge === a.id ? "selected" : ""}" onclick="App.selectAge('${a.id}')">
+                <span class="selector-tag">${a.tag}</span>
+                <strong style="font-size:1.02rem;">${a.label}</strong>
+                <span style="font-size:0.82rem; color:var(--ink-soft);">${a.desc}</span>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    const modeGrid = document.getElementById("modeSelectorGrid");
+    modeGrid.innerHTML = GAME_DATA.modes.map(m => `
+      <div class="selector-card ${this.selectedMode === m.id ? "selected" : ""}" onclick="App.selectMode('${m.id}')">
+        <span class="selector-tag">${m.tag}</span>
+        <strong style="font-size:1.05rem;">${m.label}</strong>
+        <span style="font-size:0.84rem; color:var(--ink-soft);">${m.desc}</span>
+      </div>
+    `).join("");
+  },
+
+  selectAge(id) {
+    this.selectedAge = id;
+    this.renderHomeSelectors();
+  },
+
+  selectMode(id) {
+    this.selectedMode = id;
+    this.renderHomeSelectors();
+  },
+
+  togglePaperChallenges(val) {
+    this.paperChallengesEnabled = val;
+    document.getElementById("chkPaperChallenges").checked = val;
+    document.getElementById("cfgPaperMode").checked = val;
+  },
+
+  toggleUnlockAll(val) {
+    this.unlockAllWorlds = val;
+    this.updateTopCounters();
+    if (document.getElementById("screen-map").classList.contains("active")) this.renderWorldMap();
+  },
+
+  startSelectedMode() {
+    AudioEngine.init();
+    if (this.selectedMode === "duelo") {
+      this.startDuel();
+    } else if (this.selectedMode === "online") {
+      this.openOnlineModal();
+    } else {
+      this.renderWorldMap();
+      this.showScreen("screen-map");
+    }
+  },
+
+  updateTopCounters() {
+    const count = this.state.unlockedCromos.length;
+    document.getElementById("topCromoCount").textContent = count;
+    const unlocked3D = count >= 3 || this.unlockAllWorlds;
+    document.getElementById("btnBonus3DTop").style.display = unlocked3D ? "inline-flex" : "none";
+    const statusEl = document.getElementById("bonus3DStatus");
+    if (statusEl) statusEl.textContent = unlocked3D ? "¡Desbloqueado!" : `${count}/3 cromos`;
+  },
+
+  /* ---------- WORLD MAP ---------- */
+  renderWorldMap() {
+    const ageObj = GAME_DATA.ages.find(a => a.id === this.selectedAge);
+    const modeObj = GAME_DATA.modes.find(m => m.id === this.selectedMode);
+    document.getElementById("mapSubtitle").textContent = `${modeObj.label} · ${ageObj.label}`;
+
+    const grid = document.getElementById("worldsGrid");
+    grid.innerHTML = GAME_DATA.worlds.map((w, idx) => {
+      const profs = GAME_DATA.professions.filter(p => p.world === w.id);
+      const earned = profs.filter(p => this.state.unlockedCromos.includes(p.id)).length;
+      const pct = profs.length ? Math.round((earned / profs.length) * 100) : 0;
+      const prevWorldId = idx > 0 ? GAME_DATA.worlds[idx - 1].id : null;
+      const isUnlocked = idx === 0 || this.unlockAllWorlds || this.state.completedWorlds.includes(prevWorldId);
+
+      return `
+        <div class="world-card ${!isUnlocked ? "locked" : ""} ${w.theme === "marine" ? "marine-theme" : ""}">
+          <div class="world-banner">
+            <div style="width:74px; height:74px;">${ICONS[w.icon] || ICONS.sun}</div>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="font-size:1.1rem;">${w.name}</strong>
+            <span class="selector-tag">${earned}/${profs.length} cromos</span>
+          </div>
+          <p style="margin:0; font-size:0.88rem; color:var(--ink-soft);">${w.desc}</p>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
+          <button class="btn ${isUnlocked ? "btn-primary" : ""}" ${!isUnlocked ? "disabled" : ""} onclick="App.startWorld('${w.id}')">
+            ${isUnlocked ? "▶ Explorar Mundo" : "🔒 Completa el mundo anterior"}
+          </button>
+        </div>
+      `;
+    }).join("");
+    this.updateTopCounters();
+  },
+
+  /* ---------- GAMEPLAY (INDIVIDUAL / GRUPAL / ONLINE) ---------- */
+  startWorld(worldId, isOnline = false, onlineRoom = "") {
+    clearInterval(this.session.timerId);
+    const profs = isOnline
+      ? shuffleArray(GAME_DATA.professions).slice(0, 6)
+      : shuffleArray(GAME_DATA.professions.filter(p => p.world === worldId));
+
+    this.session.worldId = worldId;
+    this.session.queue = profs;
+    this.session.index = 0;
+    this.session.score = 0;
+    this.session.correct = 0;
+    this.session.answered = 0;
+    this.session.paperDone = 0;
+    this.session.isOnline = isOnline;
+    this.session.onlineRoom = onlineRoom;
+    this.session.turnTeam = 0;
+    this.session.teams.forEach(t => t.score = 0);
+
+    const wObj = GAME_DATA.worlds.find(w => w.id === worldId);
+    const bracket = this.getBracket();
+    document.getElementById("hudWorld").textContent = isOnline ? `🌐 Sala ${onlineRoom}` : wObj.name;
+    document.getElementById("hudTimer").style.display = isOnline ? "inline-flex" : "none";
+    document.getElementById("groupTeamsBar").style.display = (this.selectedMode === "grupal" && !isOnline) ? "grid" : "none";
+    document.getElementById("btnGiantHint").style.display = bracket === "infantil" ? "inline-flex" : "none";
+    document.getElementById("assemblyBadge").style.display = bracket === "infantil" ? "block" : "none";
+
+    if (!isOnline && RosterManager.data.mode !== "libre" && RosterManager.getStudents().length > 0 && !RosterManager.currentStudent) {
+      RosterManager.pickNextStudent(false);
+    }
+    RosterManager.renderPlayTurnBar();
+
+    if (isOnline) {
+      this.session.timeLeft = 75;
+      document.getElementById("hudTimer").textContent = `⏱️ ${this.session.timeLeft}s`;
+      this.session.timerId = setInterval(() => {
+        this.session.timeLeft--;
+        document.getElementById("hudTimer").textContent = `⏱️ ${this.session.timeLeft}s`;
+        if (this.session.timeLeft <= 0) {
+          clearInterval(this.session.timerId);
+          this.finishWorldSession();
+        }
+      }, 1000);
+    }
+
+    this.renderTeamsBar();
+    this.showScreen("screen-play");
+    this.renderCurrentQuestion();
+  },
+
+  renderTeamsBar() {
+    if (this.selectedMode !== "grupal" || this.session.isOnline) return;
+    document.getElementById("groupTeamsBar").innerHTML = this.session.teams.map((t, i) => `
+      <div class="team-pill ${i === this.session.turnTeam ? "active-turn" : ""}" style="border-top: 8px solid ${t.color};">
+        <div>${t.name}</div>
+        <div style="font-size:1.1rem; color:${t.color};">${t.score} pts</div>
+      </div>
+    `).join("");
+  },
+
+  renderCurrentQuestion() {
+    clearTimeout(this.session.hintTimer);
+    document.getElementById("paperStage").style.display = "none";
+    document.getElementById("questionStage").style.display = "block";
+    document.getElementById("feedbackBox").className = "feedback-box";
+
+    const prof = this.session.queue[this.session.index];
+    if (!prof) {
+      this.finishWorldSession();
+      return;
+    }
+
+    const bracket = this.getBracket();
+    const qData = prof.questions[bracket] || prof.questions.ciclo2;
+    document.getElementById("hudProgress").textContent = `Reto ${this.session.index + 1}/${this.session.queue.length}`;
+    document.getElementById("hudScore").textContent = `⭐ ${this.session.score} pts`;
+
+    const cueBox = document.getElementById("visualCueBox");
+    cueBox.innerHTML = ICONS[prof.icon] || ICONS.sun;
+    cueBox.classList.toggle("silhouette", bracket === "infantil");
+
+    document.getElementById("questionText").textContent = qData.q;
+
+    // Shuffle options while tracking correct index
+    const indexedOpts = qData.opts.map((text, idx) => ({ text, isCorrect: idx === qData.ans }));
+    const shuffled = shuffleArray(indexedOpts);
+
+    const optGrid = document.getElementById("optionsGrid");
+    optGrid.innerHTML = shuffled.map((opt, idx) => `
+      <button class="option-btn" data-correct="${opt.isCorrect}" onclick="App.answerQuestion(this, ${opt.isCorrect})">
+        <span style="font-size:1.08rem;">${opt.text}</span>
+      </button>
+    `).join("");
+
+    if (bracket === "infantil" || bracket === "ciclo1") {
+      SpeechEngine.speak(qData.q);
+    }
+
+    // In Infantil Assembly mode, gently pulse giant hint after 10s of hesitation
+    if (bracket === "infantil") {
+      this.session.hintTimer = setTimeout(() => this.triggerGiantHint(), 10000);
+    }
+  },
+
+  speakCurrentQuestion() {
+    const prof = this.session.queue[this.session.index];
+    if (!prof) return;
+    const qData = prof.questions[this.getBracket()] || prof.questions.ciclo2;
+    SpeechEngine.speak(qData.q);
+  },
+
+  triggerGiantHint() {
+    const correctBtn = document.querySelector("#optionsGrid .option-btn[data-correct='true']");
+    if (correctBtn) correctBtn.classList.add("giant-hint");
+  },
+
+  answerQuestion(btn, isCorrect) {
+    clearTimeout(this.session.hintTimer);
+    const allBtns = document.querySelectorAll("#optionsGrid .option-btn");
+    allBtns.forEach(b => b.disabled = true);
+
+    const prof = this.session.queue[this.session.index];
+    const fb = document.getElementById("feedbackBox");
+    document.getElementById("visualCueBox").classList.remove("silhouette");
+
+    this.session.answered++;
+    if (isCorrect) {
+      btn.classList.add("correct");
+      AudioEngine.sfxCorrect();
+      this.session.correct++;
+      this.session.score += 100;
+      if (this.selectedMode === "grupal" && !this.session.isOnline) {
+        this.session.teams[this.session.turnTeam].score += 100;
+      }
+
+      // Unlock cromo
+      const isNew = !this.state.unlockedCromos.includes(prof.id);
+      if (isNew) {
+        this.state.unlockedCromos.push(prof.id);
+        Storage.saveState(this.state);
+        this.updateTopCounters();
+      }
+
+      fb.innerHTML = `
+        <strong style="color:var(--primary); font-size:1.08rem;">🎉 ¡MUY BIEN! ${prof.name}</strong>
+        <p style="margin:6px 0;"><strong>Cromo desbloqueado:</strong> ${prof.objectName}. ${prof.curiosity}</p>
+        <button class="btn btn-primary" onclick="App.nextStep()">Siguiente reto ➡</button>
+      `;
+      if (this.getBracket() === "infantil" || this.getBracket() === "ciclo1") {
+        SpeechEngine.speak("¡Muy bien! " + prof.curiosity);
+      }
+    } else {
+      btn.classList.add("wrong");
+      AudioEngine.sfxWrong();
+      const rightBtn = document.querySelector("#optionsGrid .option-btn[data-correct='true']");
+      if (rightBtn) rightBtn.classList.add("correct");
+      fb.innerHTML = `
+        <strong style="color:var(--secondary); font-size:1.05rem;">💡 ¡Casi! Vamos a aprenderlo:</strong>
+        <p style="margin:6px 0;">${prof.curiosity}</p>
+        <button class="btn btn-accent" onclick="App.nextStep()">Continuar ➡</button>
+      `;
+    }
+
+    fb.classList.add("show");
+    if (this.selectedMode === "grupal" && !this.session.isOnline) {
+      this.session.turnTeam = (this.session.turnTeam + 1) % this.session.teams.length;
+      this.renderTeamsBar();
+    }
+    document.getElementById("hudScore").textContent = `⭐ ${this.session.score} pts`;
+  },
+
+  nextStep() {
+    this.session.index++;
+    if (!this.session.isOnline && RosterManager.data.autoAdvance && RosterManager.data.mode !== "libre" && RosterManager.getStudents().length > 0 && this.session.index < this.session.queue.length) {
+      RosterManager.pickNextStudent(false);
+    }
+    // Intercalate Paper & Pencil challenge every 2 questions if enabled and not Online
+    if (this.paperChallengesEnabled && !this.session.isOnline && this.session.index > 0 && this.session.index % 2 === 0 && this.session.index < this.session.queue.length) {
+      this.showPaperChallenge();
+    } else {
+      this.renderCurrentQuestion();
+    }
+  },
+
+  /* ---------- PAPER & PENCIL CHALLENGES ---------- */
+  showPaperChallenge() {
+    const list = GAME_DATA.paperChallenges[this.selectedAge] || GAME_DATA.paperChallenges.p3;
+    const ch = list[Math.floor(Math.random() * list.length)];
+    this.currentPaper = ch;
+
+    document.getElementById("questionStage").style.display = "none";
+    document.getElementById("paperStage").style.display = "block";
+    document.getElementById("paperTitle").textContent = ch.title;
+    document.getElementById("paperPrompt").textContent = ch.prompt;
+    document.getElementById("paperFeedback").textContent = "";
+    document.getElementById("paperNumericInput").value = "";
+
+    const isNum = ch.type === "numeric";
+    document.getElementById("paperNumericWrap").style.display = isNum ? "block" : "none";
+    document.getElementById("btnPaperDone").style.display = isNum ? "none" : "inline-flex";
+
+    if (this.getBracket() === "infantil" || this.getBracket() === "ciclo1") {
+      SpeechEngine.speak(ch.prompt);
+    }
+  },
+
+  validatePaperNumeric() {
+    const val = parseFloat(document.getElementById("paperNumericInput").value);
+    const fb = document.getElementById("paperFeedback");
+    if (val === this.currentPaper.answer) {
+      AudioEngine.sfxCorrect();
+      fb.style.color = "var(--primary)";
+      fb.textContent = "✅ ¡Exacto! +75 puntos extra por trabajo en cuaderno.";
+      setTimeout(() => this.completePaperChallenge(), 900);
+    } else {
+      AudioEngine.sfxWrong();
+      fb.style.color = "var(--secondary)";
+      fb.textContent = "Repasa la operación en tu cuaderno e inténtalo de nuevo.";
+    }
+  },
+
+  completePaperChallenge() {
+    AudioEngine.sfxCoin();
+    this.session.score += 75;
+    this.session.paperDone++;
+    this.state.paperDone = (this.state.paperDone || 0) + 1;
+    Storage.saveState(this.state);
+    this.renderCurrentQuestion();
+  },
+
+  skipPaperChallenge() {
+    this.renderCurrentQuestion();
+  },
+
+  finishWorldSession() {
+    clearInterval(this.session.timerId);
+    AudioEngine.sfxFanfare();
+
+    if (!this.session.isOnline && this.session.worldId && !this.state.completedWorlds.includes(this.session.worldId)) {
+      this.state.completedWorlds.push(this.session.worldId);
+      Storage.saveState(this.state);
+    }
+
+    const acc = this.session.answered ? Math.round((this.session.correct / this.session.answered) * 100) : 0;
+    const student = document.getElementById("studentName").value.trim() || "Alumno/a";
+    const sClass = document.getElementById("studentClass").value.trim() || this.selectedAge;
+
+    Storage.addRecord({
+      date: new Date().toLocaleDateString("es-ES"),
+      student,
+      sClass,
+      mode: this.session.isOnline ? `Sala ${this.session.onlineRoom}` : this.selectedMode,
+      world: this.session.isOnline ? "Mixto" : (GAME_DATA.worlds.find(w => w.id === this.session.worldId)?.name || ""),
+      cromos: this.state.unlockedCromos.length,
+      acc: acc + "%",
+      paper: this.session.paperDone,
+      score3D: this.state.best3D || 0
+    });
+
+    if (this.session.isOnline) {
+      Storage.addOnlineScore(this.session.onlineRoom, {
+        student,
+        age: this.selectedAge,
+        score: this.session.score,
+        date: new Date().toLocaleDateString("es-ES")
+      });
+    }
+
+    const fb = document.getElementById("feedbackBox");
+    document.getElementById("questionStage").style.display = "block";
+    document.getElementById("paperStage").style.display = "none";
+    document.getElementById("optionsGrid").innerHTML = "";
+    document.getElementById("questionText").textContent = this.session.isOnline
+      ? `🏆 ¡Reto de Sala ${this.session.onlineRoom} completado!`
+      : `🏆 ¡Mundo completado con ${this.session.score} puntos!`;
+
+    const can3D = this.state.unlockedCromos.length >= 3 || this.unlockAllWorlds;
+    fb.innerHTML = `
+      <p style="margin:0 0 10px;"><strong>Acierto:</strong> ${acc}% · <strong>Cromos totales:</strong> ${this.state.unlockedCromos.length}/${GAME_DATA.professions.length}</p>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        ${can3D ? `<button class="btn btn-accent" onclick="App.openRunner3D()">🏃 ¡Jugar Minijuego 3D!</button>` : ""}
+        <button class="btn btn-primary" onclick="App.exitPlay()">🗺️ Volver al Mapa</button>
+      </div>
+    `;
+    fb.classList.add("show");
+    this.updateTopCounters();
+  },
+
+  exitPlay() {
+    clearInterval(this.session.timerId);
+    clearTimeout(this.session.hintTimer);
+    if (this.session.isOnline) {
+      this.goHome();
+    } else {
+      this.renderWorldMap();
+      this.showScreen("screen-map");
+    }
+  },
+
+  /* ---------- DUEL MODE (PDI SPLIT SCREEN) ---------- */
+  startDuel() {
+    this.duel.round = 0;
+    this.duel.p1Score = 0;
+    this.duel.p2Score = 0;
+    this.duel.queue = shuffleArray(GAME_DATA.professions).slice(0, this.duel.maxRounds);
+    this.showScreen("screen-duel");
+    this.renderDuelRound();
+  },
+
+  renderDuelRound() {
+    if (this.duel.round >= this.duel.queue.length) {
+      const winner = this.duel.p1Score > this.duel.p2Score ? "¡Gana Equipo 1 (Verde)!"
+        : this.duel.p2Score > this.duel.p1Score ? "¡Gana Equipo 2 (Terracota)!" : "¡Empate perfecto!";
+      AudioEngine.sfxFanfare();
+      document.getElementById("duelP1").innerHTML = `<h3 class="pixel-title">Equipo 1: ${this.duel.p1Score} pts</h3><p><strong>${winner}</strong></p>`;
+      document.getElementById("duelP2").innerHTML = `<h3 class="pixel-title">Equipo 2: ${this.duel.p2Score} pts</h3><p>Pulsa 🔄 Revancha para jugar otra vez.</p>`;
+      return;
+    }
+
+    this.duel.p1Answered = false;
+    this.duel.p2Answered = false;
+    document.getElementById("duelRoundPill").textContent = `Ronda ${this.duel.round + 1} / ${this.duel.queue.length}`;
+
+    const prof = this.duel.queue[this.duel.round];
+    const qData = prof.questions[this.getBracket()] || prof.questions.ciclo2;
+    const opts = shuffleArray(qData.opts.map((t, i) => ({ text: t, ok: i === qData.ans })));
+
+    const buildSide = (playerNum, title, score) => `
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <strong class="pixel-title">${title}</strong>
+        <span class="hud-pill">⭐ ${score}</span>
+      </div>
+      <div style="width:78px; height:78px; margin:0 auto 8px;">${ICONS[prof.icon] || ICONS.sun}</div>
+      <p style="font-weight:800; text-align:center; min-height:48px;">${qData.q}</p>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        ${opts.map(o => `<button class="btn" style="width:100%;" onpointerdown="App.answerDuel(${playerNum}, ${o.ok}, this)">${o.text}</button>`).join("")}
+      </div>
+    `;
+
+    document.getElementById("duelP1").innerHTML = buildSide(1, "EQUIPO 1", this.duel.p1Score);
+    document.getElementById("duelP2").innerHTML = buildSide(2, "EQUIPO 2", this.duel.p2Score);
+  },
+
+  answerDuel(playerNum, isOk, btn) {
+    if ((playerNum === 1 && this.duel.p1Answered) || (playerNum === 2 && this.duel.p2Answered)) return;
+    if (playerNum === 1) this.duel.p1Answered = true;
+    if (playerNum === 2) this.duel.p2Answered = true;
+
+    if (isOk) {
+      btn.style.background = "#C8E3CE";
+      AudioEngine.sfxCorrect();
+      if (playerNum === 1) this.duel.p1Score += 100; else this.duel.p2Score += 100;
+    } else {
+      btn.style.background = "#F1C9BE";
+      AudioEngine.sfxWrong();
+    }
+
+    if (this.duel.p1Answered && this.duel.p2Answered) {
+      setTimeout(() => {
+        this.duel.round++;
+        this.renderDuelRound();
+      }, 650);
+    }
+  },
+
+  /* ---------- 3D BONUS RUNNER ---------- */
+  openRunner3D() {
+    this.showScreen("screen-runner");
+    Runner3D.drawIdle();
+  },
+  closeRunner3D() {
+    Runner3D.stop();
+    this.renderWorldMap();
+    this.showScreen("screen-map");
+  },
+  onRunner3DFinish(score, won) {
+    if (score > (this.state.best3D || 0)) {
+      this.state.best3D = score;
+      Storage.saveState(this.state);
+    }
+  },
+
+  /* ---------- MODALS: BACKPACK, AUDIO, ONLINE, TEACHER ---------- */
+  openModal(id) { document.getElementById(id).classList.add("open"); },
+  closeModal(id) { document.getElementById(id).classList.remove("open"); },
+
+  openBackpack() {
+    const unlocked = this.state.unlockedCromos;
+    document.getElementById("backpackSummary").textContent =
+      `Has coleccionado ${unlocked.length} de ${GAME_DATA.professions.length} cromos de oficios · Retos de papel: ${this.state.paperDone || 0} · Récord 3D: ${this.state.best3D || 0} pts.`;
+    document.getElementById("backpackGrid").innerHTML = GAME_DATA.professions.map(p => {
+      const has = unlocked.includes(p.id);
+      return `
+        <div class="cromo-card ${has ? "" : "locked"}">
+          <div style="width:68px; height:68px; margin:0 auto;">${ICONS[p.icon] || ICONS.sun}</div>
+          <strong>${has ? p.objectName : "???"}</strong>
+          <span style="font-size:0.8rem; color:var(--primary); font-weight:800;">${has ? p.name : "Sin descubrir"}</span>
+          <p style="font-size:0.78rem; margin:0; color:var(--ink-soft);">${has ? p.curiosity : "Resuelve su acertijo en el mapa."}</p>
+        </div>
+      `;
+    }).join("");
+    this.openModal("modal-backpack");
+  },
+
+  openAudioModal() { this.openModal("modal-audio"); },
+
+  openRosterModal() {
+    RosterManager.renderModalUI();
+    this.openModal("modal-roster");
+  },
+
+  openOnlineModal() {
+    this.updateOnlineShareUrl();
+    this.renderOnlineRanking();
+    this.openModal("modal-online");
+  },
+
+  updateOnlineShareUrl() {
+    const room = (document.getElementById("onlineRoomCode").value || "HUELVA24").toUpperCase();
+    const age = document.getElementById("onlineAgeSelect").value;
+    const base = window.location.href.split("?")[0];
+    document.getElementById("onlineShareUrl").textContent = `${base}?sala=${encodeURIComponent(room)}&nivel=${encodeURIComponent(age)}`;
+  },
+
+  copyOnlineLink() {
+    this.updateOnlineShareUrl();
+    const text = document.getElementById("onlineShareUrl").textContent;
+    if (navigator.clipboard) navigator.clipboard.writeText(text);
+    alert("Enlace de sala copiado: " + text);
+  },
+
+  renderOnlineRanking() {
+    const room = (document.getElementById("onlineRoomCode").value || "HUELVA24").toUpperCase();
+    const list = Storage.loadOnlineRanking(room);
+    const tbody = document.querySelector("#onlineRankingTable tbody");
+    tbody.innerHTML = list.length
+      ? list.map((r, i) => `<tr><td>${i + 1}</td><td>${r.student}</td><td>${r.age}</td><td><strong>${r.score}</strong></td><td>${r.date}</td></tr>`).join("")
+      : `<tr><td colspan="5" style="text-align:center;">Aún no hay puntuaciones en esta sala. ¡Sé el primero!</td></tr>`;
+  },
+
+  startOnlineRoom() {
+    const room = (document.getElementById("onlineRoomCode").value || "HUELVA24").toUpperCase();
+    this.selectedAge = document.getElementById("onlineAgeSelect").value;
+    this.renderHomeSelectors();
+    this.closeModal("modal-online");
+    this.startWorld("w1", true, room);
+  },
+
+  /* ---------- TEACHER PANEL ---------- */
+  populateCcaaSelect() {
+    const sel = document.getElementById("ccaaSelect");
+    sel.innerHTML = Object.entries(GAME_DATA.curriculumCCAA).map(([k, v]) => `<option value="${k}">${v.name}</option>`).join("");
+  },
+
+  openTeacherModal() {
+    this.renderTeacherReport();
+    this.openModal("modal-teacher");
+  },
+
+  switchTeacherTab(tab, btn) {
+    document.querySelectorAll("#modal-teacher .tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    ["eval", "json", "config"].forEach(t => {
+      document.getElementById("teacher-tab-" + t).style.display = t === tab ? "block" : "none";
+    });
+  },
+
+  renderTeacherReport() {
+    const ccaaKey = document.getElementById("ccaaSelect").value || "andalucia";
+    const ccaa = GAME_DATA.curriculumCCAA[ccaaKey];
+    document.getElementById("evalCcaaName").textContent = ccaa.name;
+    const courseObj = this.getCourseObj();
+    document.getElementById("evalMetaInfo").textContent = `Fecha de informe: ${new Date().toLocaleDateString("es-ES")} · Curso activo: ${courseObj.label}`;
+
+    const crits = this.getBracket() === "infantil" ? ccaa.infantil : ccaa.primaria;
+    document.getElementById("evalCriteriaBox").innerHTML = crits.map(c => `<div>• ${c}</div>`).join("");
+
+    const records = Storage.loadRecords();
+    const tbody = document.querySelector("#teacherRecordsTable tbody");
+    tbody.innerHTML = records.length
+      ? records.map(r => `<tr><td>${r.date}</td><td>${r.student}</td><td>${r.sClass}</td><td>${r.mode}</td><td>${r.world}</td><td>${r.cromos}</td><td>${r.acc}</td><td>${r.paper}</td><td>${r.score3D}</td></tr>`).join("")
+      : `<tr><td colspan="9" style="text-align:center;">Sin sesiones registradas todavía.</td></tr>`;
+  },
+
+  sendEmailSummary() {
+    const records = Storage.loadRecords().slice(0, 15);
+    const lines = records.map(r => `${r.date} | ${r.student} (${r.sClass}) | ${r.world} | Acierto: ${r.acc} | Cromos: ${r.cromos}`);
+    const body = encodeURIComponent("Resumen de evaluación - OFICIOS DEL SUR:\n\n" + (lines.join("\n") || "Sin registros."));
+    window.location.href = `mailto:?subject=${encodeURIComponent("Evaluación OFICIOS DEL SUR")}&body=${body}`;
+  },
+
+  clearRecords() {
+    if (confirm("¿Borrar todo el historial de evaluación local?")) {
+      Storage.clearRecords();
+      this.renderTeacherReport();
+    }
+  },
+
+  loadSampleJson() {
+    const sample = {
+      professions: [
+        {
+          id: "bombera_custom",
+          world: "w1",
+          name: "Bombera Forestal",
+          objectName: "Casco de Rescate",
+          icon: "sun",
+          curiosity: "Las bomberas forestales protegen los pinares de Huelva durante todo el año.",
+          questions: {
+            infantil: { q: "¿Qué protege la cabeza de la bombera?", opts: ["Casco de Rescate", "Fresa", "Queso"], ans: 0 },
+            ciclo1: { q: "¿Qué protege la bombera forestal en verano?", opts: ["Los bosques y pinares", "Los barcos", "Los libros"], ans: 0 },
+            ciclo2: { q: "¿Cuál es la mejor forma de ayudar a las bomberas forestales?", opts: ["No dejar basura ni hacer fuego en el monte", "Encender hogueras", "Cortar árboles"], ans: 0 },
+            ciclo3: { q: "¿Qué tarea preventiva realizan los retenes forestales en invierno?", opts: ["Limpieza de cortafuegos y vigilancia de masas forestales", "Solo esperar al verano", "Vaciar embalses"], ans: 0 }
+          }
+        }
+      ]
+    };
+    document.getElementById("customJsonInput").value = JSON.stringify(sample, null, 2);
+  },
+
+  importCustomJson() {
+    const msg = document.getElementById("jsonStatusMsg");
+    try {
+      const parsed = JSON.parse(document.getElementById("customJsonInput").value);
+      localStorage.setItem(Storage.KEY_CUSTOM, JSON.stringify(parsed));
+      GAME_DATA = JSON.parse(JSON.stringify(DEFAULT_GAME_DATA));
+      Storage.loadCustomJson();
+      msg.style.color = "var(--primary)";
+      msg.textContent = "✅ ¡Profesiones/retos personalizados cargados correctamente!";
+    } catch (e) {
+      msg.style.color = "var(--secondary)";
+      msg.textContent = "❌ Error en el formato JSON: " + e.message;
+    }
+  },
+
+  resetCustomJson() {
+    localStorage.removeItem(Storage.KEY_CUSTOM);
+    GAME_DATA = JSON.parse(JSON.stringify(DEFAULT_GAME_DATA));
+    document.getElementById("customJsonInput").value = "";
+    document.getElementById("jsonStatusMsg").textContent = "↩ Banco original restaurado.";
+  }
+};
+
+window.addEventListener("DOMContentLoaded", () => App.init());
+</script>
+</body>
+</html>
