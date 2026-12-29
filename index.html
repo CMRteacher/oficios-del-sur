@@ -757,6 +757,32 @@
     box-shadow: var(--shadow-sm);
   }
 
+  .stats-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 2px dashed var(--ink-soft);
+  }
+
+  .stat-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--bg-card);
+    border: 2px solid var(--ink);
+    box-shadow: var(--shadow-sm);
+    border-radius: 4px;
+    padding: 5px 11px;
+    font-family: var(--font-pixel);
+    font-size: 0.84rem;
+    font-weight: 900;
+    color: var(--ink);
+  }
+
   /* Paper & Pencil Challenge Box */
   .paper-challenge-card {
     background: #FAF5E6;
@@ -819,6 +845,11 @@
       <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
         <button class="btn btn-primary btn-lg" onclick="App.startSelectedMode()">▶ ¡EMPEZAR AVENTURA!</button>
         <button class="btn btn-marine btn-lg" onclick="App.openOnlineModal()">🌐 Sala Online (Casa)</button>
+        <button class="btn btn-accent btn-lg" id="btnDownloadOffline" onclick="StatsTracker.downloadOffline()">📥 Descargar Offline (HTML)</button>
+      </div>
+      <div class="stats-strip" aria-live="polite">
+        <span class="stat-badge" title="Contador real global de visitas desde cualquier dispositivo">👁️ Visitas reales: <strong id="statVisits">...</strong></span>
+        <span class="stat-badge" title="Contador real global de descargas para jugar sin conexión">📥 Descargas offline: <strong id="statDownloads">...</strong></span>
       </div>
     </div>
 
@@ -2294,6 +2325,119 @@ const RosterManager = {
 };
 
 /* ==========================================================================
+   6C. GLOBAL REAL-TIME STATS (VISITAS & DESCARGAS OFFLINE VIA FIREBASE RTDB)
+   ========================================================================== */
+const StatsTracker = {
+  FB_BASE: "https://ajedrez-muelledeltinto-default-rtdb.europe-west1.firebasedatabase.app/profeperdia_stats",
+  SESSION_VISIT_KEY: "oficios_sur_visit_counted_v1",
+  CACHE_VISITS_KEY: "oficios_sur_cache_visits_v1",
+  CACHE_DOWNLOADS_KEY: "oficios_sur_cache_downloads_v1",
+  downloading: false,
+
+  async atomicIncrement(nodeName, delta = 1) {
+    const res = await fetch(`${this.FB_BASE}/${nodeName}.json`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ".sv": { increment: delta } })
+    });
+    if (!res.ok) throw new Error("Firebase PUT error");
+    const val = Number(await res.json());
+    if (!Number.isFinite(val)) throw new Error("Invalid Firebase number");
+    return val;
+  },
+
+  async readCount(nodeName) {
+    const res = await fetch(`${this.FB_BASE}/${nodeName}.json`, {
+      method: "GET",
+      cache: "no-store"
+    });
+    if (!res.ok) throw new Error("Firebase GET error");
+    const raw = await res.json();
+    const val = Number(raw);
+    return Number.isFinite(val) && val > 0 ? val : 0;
+  },
+
+  setDisplay(elId, value) {
+    const el = document.getElementById(elId);
+    if (!el) return;
+    el.textContent = typeof value === "number" ? value.toLocaleString("es-ES") : value;
+  },
+
+  async init() {
+    // 1. Real Visits Counter (counts once per browser session, globally across all devices)
+    try {
+      const alreadyCounted = sessionStorage.getItem(this.SESSION_VISIT_KEY) === "1";
+      let visits;
+      if (!alreadyCounted) {
+        visits = await this.atomicIncrement("oficios_del_sur_visitas", 1);
+        sessionStorage.setItem(this.SESSION_VISIT_KEY, "1");
+      } else {
+        visits = await this.readCount("oficios_del_sur_visitas");
+        if (visits === 0) visits = await this.atomicIncrement("oficios_del_sur_visitas", 1);
+      }
+      localStorage.setItem(this.CACHE_VISITS_KEY, String(visits));
+      this.setDisplay("statVisits", visits);
+    } catch {
+      const cached = localStorage.getItem(this.CACHE_VISITS_KEY);
+      this.setDisplay("statVisits", cached ? Number(cached) : "Offline");
+    }
+
+    // 2. Real Offline Downloads Counter (read live global total)
+    try {
+      const downloads = await this.readCount("oficios_del_sur_descargas");
+      localStorage.setItem(this.CACHE_DOWNLOADS_KEY, String(downloads));
+      this.setDisplay("statDownloads", downloads);
+    } catch {
+      const cached = localStorage.getItem(this.CACHE_DOWNLOADS_KEY);
+      this.setDisplay("statDownloads", cached ? Number(cached) : "Offline");
+    }
+  },
+
+  async downloadOffline() {
+    if (this.downloading) return;
+    this.downloading = true;
+    const btn = document.getElementById("btnDownloadOffline");
+    const origText = btn ? btn.textContent : "";
+    if (btn) btn.textContent = "⏳ Preparando archivo...";
+
+    try {
+      // Fetch pristine source HTML when hosted online; fallback to current document if local
+      let htmlSource = "";
+      if (window.location.protocol.startsWith("http")) {
+        try {
+          const resp = await fetch(window.location.href.split("?")[0], { cache: "no-store" });
+          if (resp.ok) htmlSource = await resp.text();
+        } catch {}
+      }
+      if (!htmlSource) {
+        htmlSource = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      }
+
+      const blob = new Blob([htmlSource], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "oficios-del-sur-offline.html";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      AudioEngine.sfxCoin();
+
+      // Atomically increment real global download counter in Firebase
+      try {
+        const updated = await this.atomicIncrement("oficios_del_sur_descargas", 1);
+        localStorage.setItem(this.CACHE_DOWNLOADS_KEY, String(updated));
+        this.setDisplay("statDownloads", updated);
+      } catch {}
+    } finally {
+      if (btn) btn.textContent = origText;
+      this.downloading = false;
+    }
+  }
+};
+
+/* ==========================================================================
    7. MAIN APPLICATION CONTROLLER
    ========================================================================== */
 const App = {
@@ -2344,6 +2488,7 @@ const App = {
     this.populateCcaaSelect();
     this.updateTopCounters();
     RosterManager.init();
+    StatsTracker.init();
     Runner3D.init();
     this.checkUrlParams();
   },
