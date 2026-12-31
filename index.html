@@ -1420,6 +1420,11 @@
       <a class="btn btn-sm btn-marine" href="https://www.instagram.com/ceipmuelledeltinto/" target="_blank" rel="noopener">🏫 Instagram CEIP Muelle del Tinto</a>
       <a class="btn btn-sm" href="https://ceipmuelledeltinto.es" target="_blank" rel="noopener">🔗 Web del Colegio</a>
     </div>
+
+    <div class="stats-strip" style="margin-top:4px; padding-top:10px; width:100%;" aria-live="polite">
+      <span class="stat-badge" title="Contador real global permanente en servidor (no se reinicia)">🟢 Visitas totales reales: <strong id="footerStatVisits">...</strong></span>
+      <span class="stat-badge" title="Descargas offline totales permanentes en servidor">📥 Descargas offline: <strong id="footerStatDownloads">...</strong></span>
+    </div>
   </div>
 </footer>
 
@@ -3194,9 +3199,16 @@ const StatsTracker = {
   },
 
   setDisplay(elId, value) {
-    const el = document.getElementById(elId);
-    if (!el) return;
-    el.textContent = typeof value === "number" ? value.toLocaleString("es-ES") : value;
+    const formatted = typeof value === "number" ? value.toLocaleString("es-ES") : value;
+    const ids = elId === "statVisits"
+      ? ["statVisits", "footerStatVisits"]
+      : elId === "statDownloads"
+        ? ["statDownloads", "footerStatDownloads"]
+        : [elId];
+    ids.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = formatted;
+    });
   },
 
   async init() {
