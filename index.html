@@ -1074,6 +1074,87 @@
     align-items: center;
   }
 
+  /* Anti-misalignment & Adaptive Device Modes (Móvil / PC / PDI / Pantalla Completa) */
+  .grid-2 > *, .grid-4 > *, .cycles-2x2 > *, .options-grid > *, .duel-wrap > *, .album-grid > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  table.retro-table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .view-mode-select {
+    font-family: var(--font-body);
+    font-size: 0.84rem;
+    font-weight: 800;
+    padding: 6px 9px;
+    border: 3px solid var(--ink);
+    border-radius: var(--radius);
+    background: var(--bg-card);
+    color: var(--ink);
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+  }
+
+  /* MODO MÓVIL: compacto, táctil, cero desbordamiento */
+  body.view-movil .container { max-width: 520px; padding: 10px 10px 28px; }
+  body.view-movil .topbar { padding: 8px 8px; }
+  body.view-movil .brand-logo-img { width: 38px; height: 38px; }
+  body.view-movil .brand-title { font-size: 1rem; }
+  body.view-movil .brand-sub { font-size: 0.7rem; }
+  body.view-movil .topbar-actions { gap: 6px; }
+  body.view-movil .topbar-actions .btn-sm,
+  body.view-movil .view-mode-select { padding: 6px 8px; font-size: 0.78rem; }
+  body.view-movil .hero-poster { padding: 14px 10px !important; }
+  body.view-movil .hero-title { font-size: 1.45rem !important; }
+  body.view-movil .btn-lg { padding: 10px 14px; font-size: 0.96rem; width: 100%; }
+  body.view-movil .cycles-2x2,
+  body.view-movil .grid-2,
+  body.view-movil .options-grid,
+  body.view-movil .duel-wrap { grid-template-columns: 1fr !important; }
+  body.view-movil .grid-4 { grid-template-columns: repeat(2, 1fr) !important; gap: 8px; }
+  body.view-movil .profile-bar { gap: 8px; padding: 8px 10px; }
+  body.view-movil .profile-bar input { width: 100% !important; max-width: 100%; }
+  body.view-movil .runner-controls { gap: 6px; padding: 8px; flex-wrap: wrap; }
+  body.view-movil .runner-controls .btn { min-width: 64px; min-height: 48px; font-size: 0.95rem; padding: 6px 10px; flex: 1 1 auto; }
+  body.view-movil .visual-cue-box { width: 118px; height: 118px; }
+  body.view-movil .question-text { font-size: 1.08rem; }
+
+  /* MODO PDI (PIZARRA DIGITAL INTERACTIVA): amplio, botones grandes, lectura clara desde atrás */
+  body.view-pdi .container,
+  body.view-pdi .topbar-inner,
+  body.view-pdi .site-footer { max-width: 1320px; }
+  body.view-pdi .question-text { font-size: clamp(1.35rem, 2.2vw, 1.85rem); }
+  body.view-pdi .option-btn { min-height: 118px; font-size: 1.2rem; padding: 18px 14px; }
+  body.view-pdi .course-pill { padding: 11px 18px; font-size: 1.04rem; }
+  body.view-pdi .btn-lg { padding: 15px 26px; font-size: 1.18rem; }
+  body.view-pdi .visual-cue-box { width: 175px; height: 175px; }
+  body.view-pdi .runner-wrap { max-width: 980px; }
+  body.view-pdi .runner-controls .btn { min-width: 110px; min-height: 66px; font-size: 1.3rem; }
+  body.view-pdi .duel-wrap { grid-template-columns: 1fr 1fr !important; gap: 18px; }
+
+  /* PANTALLA COMPLETA (Nativa + Fallback iOS): ajuste limpio al viewport sin descuadres */
+  body.is-fullscreen {
+    min-height: 100dvh;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  body.is-fullscreen .topbar { padding: 6px 10px; }
+  body.is-fullscreen .topbar-inner { gap: 5px; }
+  body.is-fullscreen .container { padding-top: 10px; padding-bottom: 18px; }
+  body.is-fullscreen .site-footer { display: none; }
+  body.is-fullscreen .runner-wrap { max-height: calc(100dvh - 150px); display: flex; flex-direction: column; }
+  body.is-fullscreen #runnerCanvas { max-height: calc(100dvh - 235px); width: 100%; object-fit: contain; }
+  body.app-fullscreen-sim {
+    position: fixed;
+    inset: 0;
+    overflow-y: auto;
+    z-index: 90;
+    background-color: var(--bg-paper);
+  }
+
   /* Paper & Pencil Challenge Box */
   .paper-challenge-card {
     background: #FAF5E6;
@@ -1118,6 +1199,13 @@
       <img alt="C.E.I.P. Muelle del Tinto" class="brand-logo-img js-logo-muelle">
     </div>
     <div class="topbar-actions">
+      <select id="viewModeSelect" class="view-mode-select" title="Adaptar pantalla según dispositivo" onchange="ScreenManager.setMode(this.value)">
+        <option value="auto">📐 Auto</option>
+        <option value="movil">📱 Móvil</option>
+        <option value="pc">💻 PC / Tablet</option>
+        <option value="pdi">🏫 PDI Aula</option>
+      </select>
+      <button class="btn btn-sm btn-accent" id="btnFullscreen" onclick="ScreenManager.toggleFullscreen()" title="Abrir o salir de pantalla completa">⛶ Pantalla Completa</button>
       <button class="btn btn-sm btn-primary" id="btnRosterTop" onclick="App.openRosterModal()">👩‍🏫 Mi Clase</button>
       <button class="btn btn-sm" id="btnMochila" onclick="App.openBackpack()">📖 Álbum (<span id="topCromoCount">0</span>)</button>
       <button class="btn btn-sm btn-accent" id="btnBonus3DTop" onclick="App.openRunner3D()" style="display:none;">🏃 Bonus 3D</button>
@@ -3190,6 +3278,97 @@ const StatsTracker = {
 };
 
 /* ==========================================================================
+   6D. ADAPTIVE FULLSCREEN & DEVICE LAYOUT MANAGER (MÓVIL / PC / PDI)
+   ========================================================================== */
+const ScreenManager = {
+  KEY_MODE: "oficios_sur_view_mode_v1",
+  mode: "auto",
+  simFullscreen: false,
+
+  init() {
+    try {
+      this.mode = localStorage.getItem(this.KEY_MODE) || "auto";
+    } catch { this.mode = "auto"; }
+    const sel = document.getElementById("viewModeSelect");
+    if (sel) sel.value = this.mode;
+    this.applyLayout();
+
+    window.addEventListener("resize", () => this.applyLayout());
+    window.addEventListener("orientationchange", () => setTimeout(() => this.applyLayout(), 120));
+    document.addEventListener("fullscreenchange", () => this.syncFullscreenUI());
+    document.addEventListener("webkitfullscreenchange", () => this.syncFullscreenUI());
+  },
+
+  setMode(newMode) {
+    this.mode = newMode;
+    try { localStorage.setItem(this.KEY_MODE, newMode); } catch {}
+    this.applyLayout();
+  },
+
+  resolveEffectiveMode() {
+    if (this.mode !== "auto") return this.mode;
+    const w = window.innerWidth;
+    if (w <= 680) return "movil";
+    if (w >= 1360) return "pdi";
+    return "pc";
+  },
+
+  applyLayout() {
+    const eff = this.resolveEffectiveMode();
+    document.body.classList.remove("view-movil", "view-pc", "view-pdi");
+    document.body.classList.add("view-" + eff);
+  },
+
+  isNativeFullscreen() {
+    return Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+  },
+
+  async toggleFullscreen() {
+    const el = document.documentElement;
+    if (this.isNativeFullscreen()) {
+      try {
+        if (document.exitFullscreen) await document.exitFullscreen();
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+      } catch {}
+      this.simFullscreen = false;
+      this.syncFullscreenUI();
+      return;
+    }
+
+    if (this.simFullscreen) {
+      this.simFullscreen = false;
+      this.syncFullscreenUI();
+      return;
+    }
+
+    // Try native Fullscreen API first; fallback cleanly to viewport-fit fullscreen on iOS Safari
+    try {
+      if (el.requestFullscreen) {
+        await el.requestFullscreen();
+      } else if (el.webkitRequestFullscreen) {
+        el.webkitRequestFullscreen();
+      } else {
+        this.simFullscreen = true;
+      }
+    } catch {
+      this.simFullscreen = true;
+    }
+    this.syncFullscreenUI();
+  },
+
+  syncFullscreenUI() {
+    const active = this.isNativeFullscreen() || this.simFullscreen;
+    document.body.classList.toggle("is-fullscreen", active);
+    document.body.classList.toggle("app-fullscreen-sim", this.simFullscreen && !this.isNativeFullscreen());
+    const btn = document.getElementById("btnFullscreen");
+    if (btn) {
+      btn.textContent = active ? "🗗 Salir Completa" : "⛶ Pantalla Completa";
+    }
+    this.applyLayout();
+  }
+};
+
+/* ==========================================================================
    7. MAIN APPLICATION CONTROLLER
    ========================================================================== */
 const App = {
@@ -3243,6 +3422,7 @@ const App = {
     this.updateTopCounters();
     RosterManager.init();
     StatsTracker.init();
+    ScreenManager.init();
     Runner3D.init();
     this.checkUrlParams();
   },
